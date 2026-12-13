@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
-  import { ActionContext, type IActionService } from 'asyar-sdk/contracts';
+  import { ActionContext, type IActionService, type IFeedbackService } from 'asyar-sdk/contracts';
   import { onKey, onSearch, type ExtensionContext } from 'asyar-sdk/view';
   import { createdExtensionsViewState } from '../createdExtensionsViewState.svelte';
   import { getExtBuilderService, getExtensionManager } from '../extBuilderState';
@@ -13,7 +13,8 @@
   let { context, extensionId }: Props = $props();
   const extBuilder = getExtBuilderService();
   const extensionManager = getExtensionManager();
-  const actions = context.getService<IActionService>('actions');
+  const actions = untrack(() => context.getService<IActionService>('actions'));
+  const feedback = untrack(() => context.getService<IFeedbackService>('feedback'));
 
   const items = $derived(createdExtensionsViewState.filtered());
   const selectedIndex = $derived(createdExtensionsViewState.selectedIndex);
@@ -47,6 +48,17 @@
       void extensionManager.setActiveViewActionLabel(null);
       createdExtensionsViewState.reset();
     };
+  });
+
+  $effect(() => {
+    const err = createdExtensionsViewState.loadError;
+    if (!err) return;
+    void feedback.report({
+      kind: 'manual',
+      severity: 'warning',
+      retryable: false,
+      context: { message: err },
+    });
   });
 
   $effect(() => {

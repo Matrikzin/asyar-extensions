@@ -5,6 +5,7 @@
     type ExtensionContext,
     type ExtensionType,
     type IActionService,
+    type IFeedbackService,
   } from 'asyar-sdk/contracts';
   import { getExtBuilderService } from '../extBuilderState';
 
@@ -15,7 +16,8 @@
 
   let { context, extensionId }: Props = $props();
   const extBuilder = getExtBuilderService();
-  const actions = context.getService<IActionService>('actions');
+  const actions = untrack(() => context.getService<IActionService>('actions'));
+  const feedback = untrack(() => context.getService<IFeedbackService>('feedback'));
 
   const typeOptions: { value: ExtensionType; label: string; icon: string; description: string }[] = [
     {
@@ -92,7 +94,15 @@
         saveLocation = selectedPath;
       }
     } catch (e) {
-      generateStatus = `Dialog error: ${e instanceof Error ? e.message : String(e)}`;
+      void feedback.report({
+        kind: 'manual',
+        severity: 'error',
+        retryable: false,
+        context: {
+          message: `Failed to open folder picker: ${e instanceof Error ? e.message : String(e)}`,
+        },
+        developerDetail: String(e),
+      });
     } finally {
       isBrowsing = false;
     }
@@ -115,13 +125,25 @@
         location: finalSaveLocation,
         extensionType: extType,
       });
-      setTimeout(() => {
-        isGenerating = false;
-        generateStatus = 'Extension generated successfully!';
-      }, 1500);
-    } catch (e: unknown) {
-      generateStatus = `Error: ${e instanceof Error ? e.message : String(e)}`;
       isGenerating = false;
+      generateStatus = '';
+      void feedback.report({
+        kind: 'manual',
+        severity: 'success',
+        retryable: false,
+        context: { message: 'Extension generated successfully!' },
+      });
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : String(e);
+      isGenerating = false;
+      generateStatus = '';
+      void feedback.report({
+        kind: 'manual',
+        severity: 'error',
+        retryable: false,
+        context: { message: `Failed to scaffold extension: ${message}` },
+        developerDetail: String(e),
+      });
     } finally {
       unsubProgress();
     }

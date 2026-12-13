@@ -5,6 +5,7 @@
     type AiBuildJob,
     type ExtensionContext,
     type IActionService,
+    type IFeedbackService,
     type ReadyBuilderProviderSummary,
   } from 'asyar-sdk/contracts';
   import { getExtBuilderService } from '../extBuilderState';
@@ -16,7 +17,8 @@
 
   let { context, extensionId }: Props = $props();
   const extBuilder = getExtBuilderService();
-  const actions = context.getService<IActionService>('actions');
+  const actions = untrack(() => context.getService<IActionService>('actions'));
+  const feedback = untrack(() => context.getService<IFeedbackService>('feedback'));
 
   let prompt = $state('');
   let answer = $state('');
@@ -279,9 +281,22 @@
       const result = await extBuilder.startAiBuild(trimmed, selectedProviderId || undefined);
       if (!result.ok) {
         startError = result.reason ?? 'Build could not start.';
+        void feedback.report({
+          kind: 'manual',
+          severity: 'error',
+          retryable: false,
+          context: { message: startError },
+        });
       }
     } catch (err) {
       startError = err instanceof Error ? err.message : String(err);
+      void feedback.report({
+        kind: 'manual',
+        severity: 'error',
+        retryable: false,
+        context: { message: startError },
+        developerDetail: String(err),
+      });
     } finally {
       isStarting = false;
     }
