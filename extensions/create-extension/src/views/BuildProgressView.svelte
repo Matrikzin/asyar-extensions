@@ -1,9 +1,11 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import type {
-    AiBuildJob,
-    ExtensionContext,
-    ReadyBuilderProviderSummary,
+  import { onMount, untrack } from 'svelte';
+  import {
+    ActionContext,
+    type AiBuildJob,
+    type ExtensionContext,
+    type IActionService,
+    type ReadyBuilderProviderSummary,
   } from 'asyar-sdk/contracts';
   import { getExtBuilderService } from '../extBuilderState';
 
@@ -14,6 +16,7 @@
 
   let { context, extensionId }: Props = $props();
   const extBuilder = getExtBuilderService();
+  const actions = context.getService<IActionService>('actions');
 
   let prompt = $state('');
   let answer = $state('');
@@ -64,6 +67,9 @@
 
   $effect(() => {
     const status = job?.status ?? null;
+    const promptEmpty = !prompt.trim();
+    const answerEmpty = !answer.trim();
+    const starting = isStarting;
 
     if (
       status === null ||
@@ -72,69 +78,87 @@
       const isIdle = status === null;
       const actionId = isIdle ? `${extensionId}:start-build` : `${extensionId}:send-answer`;
       const label = isIdle ? 'Build Extension' : 'Send Answer';
-      context.registerAction({
-        id: actionId,
-        title: label,
-        label,
-        icon: isIdle ? 'icon:sparkles' : 'icon:arrow-right',
-        disabled: isIdle ? !prompt.trim() || isStarting : !answer.trim(),
-        shortcut: 'Mod+Enter',
-        primary: true,
-        handler: async () => {
-          if (isIdle) {
-            await onStart();
-          } else {
-            await onAnswer();
-          }
-        },
+      untrack(() => {
+        actions.registerAction({
+          id: actionId,
+          title: label,
+          label,
+          icon: isIdle ? 'icon:sparkles' : 'icon:arrow-right',
+          disabled: isIdle ? promptEmpty || starting : answerEmpty,
+          shortcut: 'Mod+Enter',
+          primary: true,
+          category: 'Developer Tools',
+          extensionId,
+          context: ActionContext.EXTENSION_VIEW,
+          execute: async () => {
+            if (isIdle) {
+              await onStart();
+            } else {
+              await onAnswer();
+            }
+          },
+        });
       });
       return () => {
-        context.unregisterAction(actionId);
+        actions.unregisterAction(actionId);
       };
     }
 
     if (status === 'working') {
       const cancelId = `${extensionId}:cancel`;
-      context.registerAction({
-        id: cancelId,
-        title: 'Cancel Build',
-        label: 'Cancel Build',
-        icon: 'icon:scissors',
-        handler: async () => {
-          await extBuilder.cancelBuild();
-        },
+      untrack(() => {
+        actions.registerAction({
+          id: cancelId,
+          title: 'Cancel Build',
+          label: 'Cancel Build',
+          icon: 'icon:scissors',
+          category: 'Developer Tools',
+          extensionId,
+          context: ActionContext.EXTENSION_VIEW,
+          execute: async () => {
+            await extBuilder.cancelBuild();
+          },
+        });
       });
       return () => {
-        context.unregisterAction(cancelId);
+        actions.unregisterAction(cancelId);
       };
     }
 
     if (status === 'waiting' && job?.pendingQuestion?.inputKind === 'confirm') {
       const yesId = `${extensionId}:confirm-yes`;
       const noId = `${extensionId}:confirm-no`;
-      context.registerAction({
-        id: yesId,
-        title: 'Yes',
-        label: 'Yes',
-        icon: 'icon:check',
-        shortcut: 'Enter',
-        primary: true,
-        handler: async () => {
-          await onConfirm('yes');
-        },
-      });
-      context.registerAction({
-        id: noId,
-        title: 'No',
-        label: 'No',
-        icon: 'icon:cross',
-        handler: async () => {
-          await onConfirm('no');
-        },
+      untrack(() => {
+        actions.registerAction({
+          id: yesId,
+          title: 'Yes',
+          label: 'Yes',
+          icon: 'icon:check',
+          shortcut: 'Enter',
+          primary: true,
+          category: 'Developer Tools',
+          extensionId,
+          context: ActionContext.EXTENSION_VIEW,
+          execute: async () => {
+            await onConfirm('yes');
+          },
+        });
+        actions.registerAction({
+          id: noId,
+          title: 'No',
+          label: 'No',
+          icon: 'icon:cross',
+          category: 'Developer Tools',
+          extensionId,
+          context: ActionContext.EXTENSION_VIEW,
+          execute: async () => {
+            await onConfirm('no');
+          },
+        });
       });
       return () => {
-        context.unregisterAction(yesId);
-        context.unregisterAction(noId);
+        actions.unregisterAction(yesId);
+        actions.unregisterAction(noId);
       };
     }
 
@@ -144,39 +168,50 @@
       const buildAnotherId = `${extensionId}:build-another`;
       const publishId = `${extensionId}:publish`;
 
-      context.registerAction({
-        id: openEditorId,
-        title: 'Open in Editor',
-        label: 'Open in Editor',
-        icon: 'icon:terminal',
-        shortcut: 'Mod+O',
-        primary: true,
-        handler: async () => {
-          await extBuilder.openInEditor(resultPath);
-        },
-      });
-      context.registerAction({
-        id: buildAnotherId,
-        title: 'Build Another',
-        label: 'Build Another',
-        icon: 'icon:sparkles',
-        handler: async () => {
-          await extBuilder.resetBuild();
-        },
-      });
-      context.registerAction({
-        id: publishId,
-        title: 'Publish to Store',
-        label: 'Publish to Store',
-        icon: 'icon:cloud-upload',
-        handler: async () => {
-          await extBuilder.publishExtension(resultPath);
-        },
+      untrack(() => {
+        actions.registerAction({
+          id: openEditorId,
+          title: 'Open in Editor',
+          label: 'Open in Editor',
+          icon: 'icon:terminal',
+          shortcut: 'Mod+O',
+          primary: true,
+          category: 'Developer Tools',
+          extensionId,
+          context: ActionContext.EXTENSION_VIEW,
+          execute: async () => {
+            await extBuilder.openInEditor(resultPath);
+          },
+        });
+        actions.registerAction({
+          id: buildAnotherId,
+          title: 'Build Another',
+          label: 'Build Another',
+          icon: 'icon:sparkles',
+          category: 'Developer Tools',
+          extensionId,
+          context: ActionContext.EXTENSION_VIEW,
+          execute: async () => {
+            await extBuilder.resetBuild();
+          },
+        });
+        actions.registerAction({
+          id: publishId,
+          title: 'Publish to Store',
+          label: 'Publish to Store',
+          icon: 'icon:cloud-upload',
+          category: 'Developer Tools',
+          extensionId,
+          context: ActionContext.EXTENSION_VIEW,
+          execute: async () => {
+            await extBuilder.publishExtension(resultPath);
+          },
+        });
       });
       return () => {
-        context.unregisterAction(openEditorId);
-        context.unregisterAction(buildAnotherId);
-        context.unregisterAction(publishId);
+        actions.unregisterAction(openEditorId);
+        actions.unregisterAction(buildAnotherId);
+        actions.unregisterAction(publishId);
       };
     }
 
@@ -184,29 +219,37 @@
       const failedPrompt = job.prompt;
       const retryId = `${extensionId}:retry`;
       const startOverId = `${extensionId}:start-over`;
-      context.registerAction({
-        id: retryId,
-        title: 'Retry Build',
-        label: 'Retry Build',
-        icon: 'icon:refresh',
-        primary: true,
-        handler: async () => {
-          await extBuilder.resetBuild();
-          await extBuilder.startAiBuild(failedPrompt, selectedProviderId || undefined);
-        },
-      });
-      context.registerAction({
-        id: startOverId,
-        title: 'Start Over',
-        label: 'Start Over',
-        icon: 'icon:trash',
-        handler: async () => {
-          await extBuilder.resetBuild();
-        },
+      untrack(() => {
+        actions.registerAction({
+          id: retryId,
+          title: 'Retry Build',
+          label: 'Retry Build',
+          icon: 'icon:refresh',
+          primary: true,
+          category: 'Developer Tools',
+          extensionId,
+          context: ActionContext.EXTENSION_VIEW,
+          execute: async () => {
+            await extBuilder.resetBuild();
+            await extBuilder.startAiBuild(failedPrompt, selectedProviderId || undefined);
+          },
+        });
+        actions.registerAction({
+          id: startOverId,
+          title: 'Start Over',
+          label: 'Start Over',
+          icon: 'icon:trash',
+          category: 'Developer Tools',
+          extensionId,
+          context: ActionContext.EXTENSION_VIEW,
+          execute: async () => {
+            await extBuilder.resetBuild();
+          },
+        });
       });
       return () => {
-        context.unregisterAction(retryId);
-        context.unregisterAction(startOverId);
+        actions.unregisterAction(retryId);
+        actions.unregisterAction(startOverId);
       };
     }
 

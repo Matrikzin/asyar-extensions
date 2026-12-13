@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
+  import { ActionContext, type IActionService } from 'asyar-sdk/contracts';
   import { onKey, onSearch, type ExtensionContext } from 'asyar-sdk/view';
   import { createdExtensionsViewState } from '../createdExtensionsViewState.svelte';
   import { getExtBuilderService, getExtensionManager } from '../extBuilderState';
@@ -12,6 +13,7 @@
   let { context, extensionId }: Props = $props();
   const extBuilder = getExtBuilderService();
   const extensionManager = getExtensionManager();
+  const actions = context.getService<IActionService>('actions');
 
   const items = $derived(createdExtensionsViewState.filtered());
   const selectedIndex = $derived(createdExtensionsViewState.selectedIndex);
@@ -52,35 +54,43 @@
     const openEditorId = `${extensionId}:open-editor`;
     const publishId = `${extensionId}:publish`;
 
-    context.registerAction({
-      id: openEditorId,
-      title: 'Open in Editor',
-      label: 'Open in Editor',
-      icon: 'icon:terminal',
-      shortcut: 'Enter',
-      primary: true,
-      disabled: !selected,
-      handler: async () => {
-        const s = createdExtensionsViewState.selectedItem;
-        if (s) await extBuilder.openInEditor(s.path);
-      },
-    });
+    untrack(() => {
+      actions.registerAction({
+        id: openEditorId,
+        title: 'Open in Editor',
+        label: 'Open in Editor',
+        icon: 'icon:terminal',
+        shortcut: 'Enter',
+        primary: true,
+        category: 'Developer Tools',
+        extensionId,
+        context: ActionContext.EXTENSION_VIEW,
+        disabled: !selected,
+        execute: async () => {
+          const s = createdExtensionsViewState.selectedItem;
+          if (s) await extBuilder.openInEditor(s.path);
+        },
+      });
 
-    context.registerAction({
-      id: publishId,
-      title: 'Publish to Store',
-      label: 'Publish to Store',
-      icon: 'icon:cloud-upload',
-      disabled: !selected,
-      handler: async () => {
-        const s = createdExtensionsViewState.selectedItem;
-        if (s) await extBuilder.publishExtension(s.path);
-      },
+      actions.registerAction({
+        id: publishId,
+        title: 'Publish to Store',
+        label: 'Publish to Store',
+        icon: 'icon:cloud-upload',
+        category: 'Developer Tools',
+        extensionId,
+        context: ActionContext.EXTENSION_VIEW,
+        disabled: !selected,
+        execute: async () => {
+          const s = createdExtensionsViewState.selectedItem;
+          if (s) await extBuilder.publishExtension(s.path);
+        },
+      });
     });
 
     return () => {
-      context.unregisterAction(openEditorId);
-      context.unregisterAction(publishId);
+      actions.unregisterAction(openEditorId);
+      actions.unregisterAction(publishId);
     };
   });
 </script>

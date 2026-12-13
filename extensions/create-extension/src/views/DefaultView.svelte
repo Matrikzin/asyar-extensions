@@ -1,5 +1,11 @@
 <script lang="ts">
-  import type { ExtensionContext, ExtensionType } from 'asyar-sdk/contracts';
+  import { untrack } from 'svelte';
+  import {
+    ActionContext,
+    type ExtensionContext,
+    type ExtensionType,
+    type IActionService,
+  } from 'asyar-sdk/contracts';
   import { getExtBuilderService } from '../extBuilderState';
 
   interface Props {
@@ -9,6 +15,7 @@
 
   let { context, extensionId }: Props = $props();
   const extBuilder = getExtBuilderService();
+  const actions = context.getService<IActionService>('actions');
 
   const typeOptions: { value: ExtensionType; label: string; icon: string; description: string }[] = [
     {
@@ -137,17 +144,22 @@
   $effect(() => {
     const busy = isBrowsing;
     const browseId = `${extensionId}:browse`;
-    context.registerAction({
-      id: browseId,
-      title: 'Browse',
-      label: 'Browse',
-      icon: '📁',
-      shortcut: 'Mod+O',
-      disabled: busy,
-      handler: () => void handleBrowse(),
+    untrack(() => {
+      actions.registerAction({
+        id: browseId,
+        title: 'Browse',
+        label: 'Browse',
+        icon: '📁',
+        shortcut: 'Mod+O',
+        category: 'Developer Tools',
+        extensionId,
+        context: ActionContext.EXTENSION_VIEW,
+        disabled: busy,
+        execute: () => void handleBrowse(),
+      });
     });
     return () => {
-      context.unregisterAction(browseId);
+      actions.unregisterAction(browseId);
     };
   });
 
@@ -155,18 +167,23 @@
     const disabled = !isValidForm || isGenerating;
     const label = isGenerating ? 'Creating Extension...' : 'Create Extension';
     const createId = `${extensionId}:create`;
-    context.registerAction({
-      id: createId,
-      title: label,
-      label,
-      icon: '✨',
-      shortcut: 'Mod+Enter',
-      primary: true,
-      disabled,
-      handler: () => void handleCreate(),
+    untrack(() => {
+      actions.registerAction({
+        id: createId,
+        title: label,
+        label,
+        icon: '✨',
+        shortcut: 'Mod+Enter',
+        primary: true,
+        category: 'Developer Tools',
+        extensionId,
+        context: ActionContext.EXTENSION_VIEW,
+        disabled,
+        execute: () => void handleCreate(),
+      });
     });
     return () => {
-      context.unregisterAction(createId);
+      actions.unregisterAction(createId);
     };
   });
 </script>
