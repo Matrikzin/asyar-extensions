@@ -1,0 +1,27 @@
+{
+  "import_title": "استيراد من Raycast",
+  "import_description": "اختر ملف .rayconfig من \"تصدير الإعدادات والبيانات\" في Raycast، أو ملف JSON من \"تصدير المقتطفات\" / \"تصدير الروابط السريعة\".",
+  "import_complete": "اكتمل الاستيراد",
+  "import_complete_description": "تم تخطي المكررات الموجودة بالفعل في Asyar.",
+  "category_snippets": "المقتطفات",
+  "category_snippets_hint": "كلمات رئيسية وتوسعات نصية",
+  "category_portals": "الروابط السريعة → البوابات",
+  "category_portals_hint": "يتحول {argument} إلى {query}",
+  "category_shortcuts": "مفاتيح الاختصار → الاختصارات",
+  "category_shortcuts_hint": "مفاتيح الاختصار للتطبيقات والروابط السريعة",
+  "category_aliases": "الأسماء المستعارة",
+  "category_aliases_hint": "الأسماء المستعارة للتطبيقات والروابط السريعة",
+  "ui": {
+    "filter_name": "تصدير Raycast",
+    "choose_file": "اختيار ملف التصدير…",
+    "protected": "هذا التصدير محمي بكلمة مرور",
+    "password_placeholder": "كلمة مرور التصدير",
+    "wrong_password": "كلمة مرور غير صحيحة — حاول مرة أخرى.",
+    "unlock": "فتح القفل",
+    "importing": "جاري الاستيراد…",
+    "failed": "فشل الاستيراد",
+    "start_over": "بدء من جديد",
+    "back_preview": "رجوع إلى المعاينة",
+    "import_another": "استيراد ملف آخر"
+  }
+}
