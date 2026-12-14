@@ -8,6 +8,7 @@
   import type { ExtensionContext } from 'asyar-sdk/view';
   import { snippetStore } from '../snippetStore.svelte';
   import { snippetViewState } from '../snippetViewState.svelte';
+  import { t } from '../i18n';
   import PlaceholderPicker from './PlaceholderPicker.svelte';
 
   interface Props {
@@ -200,18 +201,18 @@
       icon: 'icon:check',
       shortcut: 'Mod+Enter',
       primary: true,
-      category: 'Snippets',
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: () => handleSave(),
     });
     actions.registerAction({
       id: PLACEHOLDER_ACTION_ID,
-      title: 'Insert Placeholder',
-      label: 'Insert Placeholder',
+      title: t('ui.insert_placeholder'),
+      label: t('ui.insert_placeholder'),
       icon: 'icon:code',
       shortcut: 'Mod+Shift+P',
-      category: 'Snippets',
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: () => openPickerViaButton(),
@@ -231,11 +232,11 @@
 <div class="form-view" data-no-focus-steal>
   <div class="form-view-body custom-scrollbar">
     <div class="form-view-header">
-      <h2 class="form-title">{isEdit ? 'Edit Snippet' : 'New Snippet'}</h2>
+      <h2 class="form-title">{isEdit ? t('act.edit') : t('act.add')}</h2>
     </div>
 
     <div class="field">
-      <label class="field-label" for="form-name">Name</label>
+      <label class="field-label" for="form-name">{t('name_label')}</label>
       <input
         id="form-name"
         class="field-input"
@@ -243,12 +244,12 @@
         autocomplete="off"
         bind:this={nameEl}
         bind:value={formName}
-        placeholder="e.g. Support Email"
+        placeholder={t('ui.name_placeholder')}
       />
     </div>
 
     <div class="field">
-      <label class="field-label" for="form-keyword">Keyword (Optional)</label>
+      <label class="field-label" for="form-keyword">{t('ui.keyword_optional')}</label>
       <input
         id="form-keyword"
         class="field-input field-mono"
@@ -261,7 +262,7 @@
     </div>
 
     <div class="field">
-      <label class="field-label" for="form-expansion">Expansion</label>
+      <label class="field-label" for="form-expansion">{t('ui.expansion')}</label>
       <div class="expansion-anchor">
         <div class="textarea-wrapper">
           <textarea
@@ -278,7 +279,7 @@
             type="button"
             class="picker-toggle"
             tabindex={-1}
-            title="Insert Placeholder"
+            title={t('ui.insert_placeholder')}
             onclick={openPickerViaButton}>{'{ }'}</button
           >
         </div>

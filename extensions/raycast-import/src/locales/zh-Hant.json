@@ -1,0 +1,27 @@
+{
+  "import_title": "從 Raycast 匯入",
+  "import_description": "選擇 Raycast「匯出設定與資料」產生的 .rayconfig 檔案，或「匯出片段」/「匯出快速連結」產生的 JSON 檔案。",
+  "import_complete": "匯入完成",
+  "import_complete_description": "Asyar 中已存在的重複項已跳過。",
+  "category_snippets": "片段",
+  "category_snippets_hint": "關鍵詞與文字展開",
+  "category_portals": "快速連結 → 門戶",
+  "category_portals_hint": "{argument} 會變為 {query}",
+  "category_shortcuts": "熱鍵 → 快速鍵",
+  "category_shortcuts_hint": "應用程式與快速連結熱鍵",
+  "category_aliases": "別名",
+  "category_aliases_hint": "應用程式與快速連結別名",
+  "ui": {
+    "filter_name": "Raycast 匯出檔",
+    "choose_file": "選擇匯出檔案…",
+    "protected": "此匯出檔受密碼保護",
+    "password_placeholder": "匯出密碼",
+    "wrong_password": "密碼錯誤——請再試一次。",
+    "unlock": "解鎖",
+    "importing": "正在匯入…",
+    "failed": "匯入失敗",
+    "start_over": "重新開始",
+    "back_preview": "返回預覽",
+    "import_another": "匯入另一個檔案"
+  }
+}

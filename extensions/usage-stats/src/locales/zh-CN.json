@@ -1,0 +1,22 @@
+{
+  "no_usage": "暂无使用记录",
+  "no_usage_description": "运行一些命令后，你的统计信息会显示在这里。",
+  "act": {
+    "send": "立即发送使用情况",
+    "send_desc": "立即向 Asyar 发送今天的匿名使用情况快照",
+    "failed": "发送使用情况失败，请重试。"
+  },
+  "sent": "已发送使用情况（{count} {unit}）",
+  "event_one": "个事件",
+  "event_other": "个事件",
+  "ui": {
+    "title": "使用统计",
+    "most_used": "最常用"
+  },
+  "send_confirm": {
+    "title": "发送使用数据？",
+    "message": "使用数据共享已关闭。这将向 Asyar 一次性发送今天的匿名使用快照。",
+    "confirm": "发送"
+  },
+  "category": "使用统计"
+}

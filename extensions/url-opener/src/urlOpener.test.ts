@@ -67,7 +67,7 @@ describe('UrlOpenerExtension', () => {
         {
           id: 'url-opener:copy-url',
           label: 'Copy URL',
-          description: 'Copy URL to clipboard',
+          description: 'Copy the address to the clipboard',
           icon: 'icon:copy',
           shortcut: 'Mod+Shift+C',
           actionId: COPY_URL_ACTION_ID,
@@ -122,7 +122,7 @@ describe('UrlOpenerExtension', () => {
         kind: 'manual',
         severity: 'error',
         retryable: false,
-        context: { message: 'Failed to open https://a.com' },
+        context: { message: "Couldn't open https://a.com" },
       }),
     );
   });

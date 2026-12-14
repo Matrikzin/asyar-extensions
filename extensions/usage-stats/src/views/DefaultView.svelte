@@ -2,11 +2,13 @@
   import { onDestroy, onMount } from 'svelte';
   import {
     ActionContext,
+    environment,
     type IActionService,
     type IFeedbackService,
   } from 'asyar-sdk/contracts';
   import type { ExtensionContext } from 'asyar-sdk/view';
   import manifest from '../../manifest.json';
+  import { t } from '../i18n';
   import { usageStatsState } from '../usageStatsState.svelte';
 
   interface Props {
@@ -37,7 +39,7 @@
         severity: 'success',
         retryable: false,
         context: {
-          message: `Sent ${count} ${plural(count, 'event', 'events')}`,
+          message: t('sent', { count, unit: plural(count, t('event_one'), t('event_other')) }),
         },
       });
     } catch (e) {
@@ -45,7 +47,7 @@
         kind: 'manual',
         severity: 'error',
         retryable: false,
-        context: { message: 'Failed to send usage. Please try again.' },
+        context: { message: t('act.failed') },
         developerDetail: String(e),
       });
     }
@@ -54,15 +56,16 @@
   let registeredActionId: string | null = null;
 
   onMount(() => {
+    void environment.getEnvironment().catch(() => {});
     void usageStatsState.load();
     registeredActionId = SEND_ACTION_ID;
     actions.registerAction({
       id: registeredActionId,
-      title: 'Send usage now',
-      label: 'Send usage now',
-      description: "Send today's anonymous usage snapshot to Asyar now",
+      title: t('act.send'),
+      label: t('act.send'),
+      description: t('act.send_desc'),
       icon: 'icon:cloud-upload',
-      category: 'Usage Stats',
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       primary: true,
@@ -101,7 +104,7 @@
       </div>
 
       <section class="usage-section">
-        <div class="section-header">Most used</div>
+        <div class="section-header">{t('ui.most_used')}</div>
         <div class="usage-list">
           {#each stats.top as item, i (item.id)}
             {@const fraction = maxCount ? Math.max(0, Math.min(1, item.count / maxCount)) : 0}
@@ -125,9 +128,9 @@
       </section>
     {:else}
       <div class="empty-state">
-        <div class="empty-state-message">No usage yet</div>
+        <div class="empty-state-message">{t('no_usage')}</div>
         <div class="empty-state-description">
-          Run some commands and your stats will appear here.
+          {t('no_usage_description')}
         </div>
       </div>
     {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '../i18n';
   import type { Note } from '../noteStore.svelte';
 
   let {
@@ -51,7 +52,7 @@
   <div class="picker-header">Link to Note</div>
   {#if candidates.length === 0}
     <div class="picker-empty">
-      {query.trim() ? 'No notes found' : 'No other notes to link'}
+      {query.trim() ? 'No notes found' : t('no_other_notes')}
     </div>
   {:else}
     <ul class="picker-list custom-scrollbar" role="listbox">
@@ -67,7 +68,7 @@
             highlightedIndex = i;
           }}
         >
-          {note.title || 'Untitled Note'}
+          {note.title || t('ui.untitled')}
         </li>
       {/each}
     </ul>

@@ -1,0 +1,39 @@
+{
+  "title": "笔记",
+  "no_notes": "暂无笔记",
+  "select_note": "选择一条笔记",
+  "no_notes_description": "写下你的第一条笔记 —— 边写边自动保存。",
+  "select_note_description": "从列表中选择一条笔记来阅读或编辑。",
+  "no_other_notes": "暂无其他笔记",
+  "link_to_note": "链接到笔记",
+  "act": {
+    "new": "新建笔记",
+    "new_desc": "创建新笔记",
+    "pin": "固定/取消固定笔记",
+    "pin_note": "固定笔记",
+    "unpin_note": "取消固定笔记",
+    "pin_desc": "固定或取消固定所选笔记，使其保持在顶部",
+    "duplicate": "复制笔记",
+    "duplicate_desc": "创建所选笔记的副本",
+    "copy_md": "复制为 Markdown",
+    "copy_md_desc": "将所选笔记以 Markdown 格式复制到剪贴板",
+    "stick": "贴到桌面",
+    "stick_desc": "将此笔记作为浮动窗口固定在桌面上",
+    "export_md": "导出为 Markdown…",
+    "export_md_desc": "将所选笔记保存为 .md 文件并显示",
+    "delete": "删除笔记",
+    "delete_desc": "删除所选笔记"
+  },
+  "ui": {
+    "all": "所有笔记",
+    "untitled": "无标题笔记",
+    "body_placeholder": "开始书写…按 ⌘Enter 可跳转光标处的 [[链接]]。",
+    "linked_mentions": "关联提及",
+    "create_first": "创建你的第一条笔记",
+    "words": "字数",
+    "characters": "字符",
+    "modified": "修改时间",
+    "mentions": "提及"
+  },
+  "category": "笔记"
+}

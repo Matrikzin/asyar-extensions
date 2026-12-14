@@ -1,0 +1,8 @@
+{
+  "open_in_browser": "Ouvrir dans le navigateur",
+  "open": "Ouvrir",
+  "copy_url": "Copier l'URL",
+  "copy_url_desc": "Copier l'adresse dans le presse-papiers",
+  "copied": "URL copiée",
+  "open_failed": "Impossible d'ouvrir {url}"
+}

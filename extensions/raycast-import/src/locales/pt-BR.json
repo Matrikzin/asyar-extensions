@@ -1,0 +1,27 @@
+{
+  "import_title": "Importar do Raycast",
+  "import_description": "Escolha um arquivo .rayconfig em “Export Settings & Data” do Raycast, ou um arquivo JSON de “Export Snippets” / “Export Quicklinks”.",
+  "import_complete": "Importação concluída",
+  "import_complete_description": "Duplicatas já existentes no Asyar foram ignoradas.",
+  "category_snippets": "Snippets",
+  "category_snippets_hint": "Palavras-chave e expansões de texto",
+  "category_portals": "Quicklinks → Portais",
+  "category_portals_hint": "{argument} torna-se {query}",
+  "category_shortcuts": "Teclas de atalho → Atalhos",
+  "category_shortcuts_hint": "Teclas de atalho para aplicativos e links rápidos",
+  "category_aliases": "Apelidos",
+  "category_aliases_hint": "Apelidos de aplicativos e links rápidos",
+  "ui": {
+    "filter_name": "Exportação do Raycast",
+    "choose_file": "Escolher arquivo de exportação…",
+    "protected": "Esta exportação é protegida por senha",
+    "password_placeholder": "Senha da exportação",
+    "wrong_password": "Senha incorreta — tente novamente.",
+    "unlock": "Desbloquear",
+    "importing": "Importando…",
+    "failed": "Falha na importação",
+    "start_over": "Recomeçar",
+    "back_preview": "Voltar para a pré-visualização",
+    "import_another": "Importar outro arquivo"
+  }
+}

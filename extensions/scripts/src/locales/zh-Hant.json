@@ -1,0 +1,32 @@
+{
+  "title": "指令碼",
+  "no_scripts": "未找到指令碼",
+  "no_scripts_description": "被監視目錄中的執行檔會顯示在這裡。",
+  "select_script": "選擇一個指令碼或問題項",
+  "act": {
+    "run": "執行指令碼",
+    "run_desc": "執行所選指令碼",
+    "reveal": "在檔案管理員中顯示",
+    "reveal_desc": "在所在資料夾中顯示所選檔案",
+    "copy_path": "複製路徑",
+    "copy_path_desc": "複製所選檔案的路徑",
+    "rescan": "重新掃描指令碼",
+    "rescan_desc": "立即重新整理指令碼與診斷資訊",
+    "add_dir": "新增指令碼目錄",
+    "add_dir_desc": "選擇另一個要監看的目錄",
+    "make_exec": "設為可執行",
+    "make_exec_desc": "允許所選指令碼檔案執行"
+  },
+  "ui": {
+    "list_aria": "指令碼與問題",
+    "issues": "問題",
+    "config": "設定",
+    "file": "檔案",
+    "directory": "目錄",
+    "arguments": "引數",
+    "mode": "模式",
+    "refresh": "重新整理",
+    "manual": "手動"
+  },
+  "category": "指令碼"
+}

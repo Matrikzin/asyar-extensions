@@ -1,7 +1,13 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
-  import { ActionContext, type IActionService, type IFeedbackService } from 'asyar-sdk/contracts';
+  import {
+    ActionContext,
+    environment,
+    type IActionService,
+    type IFeedbackService,
+  } from 'asyar-sdk/contracts';
   import { onKey, onSearch, type ExtensionContext } from 'asyar-sdk/view';
+  import { t } from '../i18n';
   import { createdExtensionsViewState } from '../createdExtensionsViewState.svelte';
   import { getExtBuilderService, getExtensionManager } from '../extBuilderState';
 
@@ -20,6 +26,7 @@
   const selectedIndex = $derived(createdExtensionsViewState.selectedIndex);
 
   onMount(() => {
+    void environment.getEnvironment().catch(() => {});
     void createdExtensionsViewState.load();
     void extensionManager.setActiveViewActionLabel('Open');
 
@@ -69,12 +76,12 @@
     untrack(() => {
       actions.registerAction({
         id: openEditorId,
-        title: 'Open in Editor',
-        label: 'Open in Editor',
+        title: t('act.open_editor'),
+        label: t('act.open_editor'),
         icon: 'icon:terminal',
         shortcut: 'Enter',
         primary: true,
-        category: 'Developer Tools',
+        category: t('category'),
         extensionId,
         context: ActionContext.EXTENSION_VIEW,
         disabled: !selected,
@@ -86,10 +93,10 @@
 
       actions.registerAction({
         id: publishId,
-        title: 'Publish to Store',
-        label: 'Publish to Store',
+        title: t('act.publish'),
+        label: t('act.publish'),
         icon: 'icon:cloud-upload',
-        category: 'Developer Tools',
+        category: t('category'),
         extensionId,
         context: ActionContext.EXTENSION_VIEW,
         disabled: !selected,
@@ -116,9 +123,9 @@
       </div>
     {:else if items.length === 0}
       <div class="empty-state">
-        <p class="empty-title">No created extensions yet</p>
+        <p class="empty-title">{t('no_extensions')}</p>
         <p class="empty-desc">
-          Extensions you scaffold or build with AI will appear here for quick access and publishing.
+          {t('no_extensions_description')}
         </p>
       </div>
     {:else}

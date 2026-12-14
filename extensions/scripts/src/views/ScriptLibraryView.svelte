@@ -3,6 +3,7 @@
   import {
     ActionContext,
     ClipboardItemType,
+    environment,
     type IActionService,
     type IClipboardHistoryService,
     type IFeedbackService,
@@ -10,6 +11,7 @@
     type ScriptScanIssueReason,
   } from 'asyar-sdk/contracts';
   import { onKey, onSearch, type ExtensionContext } from 'asyar-sdk/view';
+  import { t } from '../i18n';
   import { scriptStore } from '../scriptStore.svelte';
   import manifest from '../../manifest.json';
 
@@ -144,13 +146,13 @@
     if (!hasSelection) {
       actions.registerAction({
         id: `${extId}:add-directory-empty`,
-        title: 'Add Script Directory',
-        label: 'Add Script Directory',
+        title: t('act.add_dir'),
+        label: t('act.add_dir'),
         icon: 'icon:plus',
         shortcut: 'Enter',
         primary: true,
-        description: 'Choose a folder of scripts to watch',
-        category: 'Scripts',
+        description: t('act.add_dir_desc'),
+        category: t('category'),
         extensionId: extId,
         context: ActionContext.EXTENSION_VIEW,
         execute: async () => {
@@ -162,13 +164,13 @@
     if (script) {
       actions.registerAction({
         id: `${extId}:run`,
-        title: 'Run Script',
-        label: 'Run Script',
+        title: t('act.run'),
+        label: t('act.run'),
         icon: 'icon:activity',
         shortcut: 'Enter',
         primary: true,
-        description: 'Execute the selected script',
-        category: 'Scripts',
+        description: t('act.run_desc'),
+        category: t('category'),
         extensionId: extId,
         context: ActionContext.EXTENSION_VIEW,
         execute: async () => {
@@ -178,13 +180,13 @@
     } else if (issue?.fix === 'makeExecutable') {
       actions.registerAction({
         id: `${extId}:make-executable`,
-        title: 'Make Executable',
-        label: 'Make Executable',
+        title: t('act.make_exec'),
+        label: t('act.make_exec'),
         icon: 'icon:power',
         shortcut: 'Enter',
         primary: true,
-        description: 'Mark this script as executable',
-        category: 'Scripts',
+        description: t('act.make_exec_desc'),
+        category: t('category'),
         extensionId: extId,
         context: ActionContext.EXTENSION_VIEW,
         execute: async () => {
@@ -196,12 +198,12 @@
     if (path) {
       actions.registerAction({
         id: `${extId}:reveal`,
-        title: 'Reveal in Finder',
-        label: 'Reveal in Finder',
+        title: t('act.reveal'),
+        label: t('act.reveal'),
         icon: 'icon:folder',
         shortcut: 'Mod+R',
-        description: 'Show the script file in your file manager',
-        category: 'Scripts',
+        description: t('act.reveal_desc'),
+        category: t('category'),
         extensionId: extId,
         context: ActionContext.EXTENSION_VIEW,
         execute: async () => {
@@ -212,12 +214,12 @@
 
       actions.registerAction({
         id: `${extId}:copy-path`,
-        title: 'Copy Path',
-        label: 'Copy Path',
+        title: t('act.copy_path'),
+        label: t('act.copy_path'),
         icon: 'icon:clipboard',
         shortcut: 'Mod+Shift+C',
-        description: 'Copy the script file path to clipboard',
-        category: 'Scripts',
+        description: t('act.copy_path_desc'),
+        category: t('category'),
         extensionId: extId,
         context: ActionContext.EXTENSION_VIEW,
         execute: async () => {
@@ -239,11 +241,11 @@
 
     actions.registerAction({
       id: `${extId}:add-directory`,
-      title: 'Add Script Directory',
-      label: 'Add Script Directory',
+      title: t('act.add_dir'),
+      label: t('act.add_dir'),
       icon: 'icon:plus',
-      description: 'Add another folder of scripts to watch',
-      category: 'Scripts',
+      description: t('act.add_dir_desc'),
+      category: t('category'),
       extensionId: extId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -253,11 +255,11 @@
 
     actions.registerAction({
       id: `${extId}:rescan`,
-      title: 'Rescan Scripts',
-      label: 'Rescan Scripts',
+      title: t('act.rescan'),
+      label: t('act.rescan'),
       icon: 'icon:refresh',
-      description: 'Rescan all watched script directories',
-      category: 'Scripts',
+      description: t('act.rescan_desc'),
+      category: t('category'),
       extensionId: extId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -297,6 +299,7 @@
   let unsubKey: (() => void) | null = null;
 
   onMount(async () => {
+    void environment.getEnvironment().catch(() => {});
     await scriptStore.init();
 
     unsubSearch = onSearch((query) => {
@@ -330,11 +333,11 @@
       style:width="{leftWidth}px"
       bind:this={listEl}
       role="listbox"
-      aria-label="Scripts"
+      aria-label={t('ui.list_aria')}
     >
       {#if scripts.length === 0 && issues.length === 0}
         <div class="list-empty">
-          {hasAnyItems ? 'No matching scripts' : 'No scripts'}
+          {hasAnyItems ? 'No matching scripts' : t('no_scripts')}
         </div>
       {:else}
         {#if scripts.length > 0}
@@ -372,7 +375,7 @@
         {/if}
 
         {#if issues.length > 0}
-          <div class="section-header">Issues</div>
+          <div class="section-header">{t('ui.issues')}</div>
           {#each issues as issue, index (issue.absolutePath)}
             {#if index === 0 || issues[index - 1]?.directoryPath !== issue.directoryPath}
               <div class="section-header" title={issue.directoryPath}>
@@ -433,13 +436,13 @@
           </div>
 
           <div class="card">
-            <div class="card-title">Configuration</div>
+            <div class="card-title">{t('ui.config')}</div>
             <dl class="config-grid">
-              <dt class="dt-label">File</dt>
+              <dt class="dt-label">{t('ui.file')}</dt>
               <dd class="dd-value mono">{selectedScript.fileName}</dd>
-              <dt class="dt-label">Directory</dt>
+              <dt class="dt-label">{t('ui.directory')}</dt>
               <dd class="dd-value mono">{selectedScript.directoryPath}</dd>
-              <dt class="dt-label">Arguments</dt>
+              <dt class="dt-label">{t('ui.arguments')}</dt>
               <dd class="dd-value">
                 {#if selectedScript.header.arguments.length === 0}
                   None
@@ -452,11 +455,11 @@
                 {/if}
               </dd>
               {#if selectedScript.header.mode === 'inline'}
-                <dt class="dt-label">Refresh</dt>
+                <dt class="dt-label">{t('ui.refresh')}</dt>
                 <dd class="dd-value">
                   {selectedScript.header.refreshTimeSeconds
                     ? `${selectedScript.header.refreshTimeSeconds}s`
-                    : 'Manual'}
+                    : t('ui.manual')}
                 </dd>
               {/if}
             </dl>
@@ -467,27 +470,27 @@
           <div class="metadata-title">Information</div>
           <div class="metadata-grid">
             <div class="meta-row">
-              <span class="meta-label">Mode</span>
+              <span class="meta-label">{t('ui.mode')}</span>
               <span class="meta-value">{selectedScript.header.mode}</span>
             </div>
             {#if selectedScript.header.mode === 'inline'}
               <div class="meta-row">
-                <span class="meta-label">Refresh</span>
+                <span class="meta-label">{t('ui.refresh')}</span>
                 <span class="meta-value">
                   {selectedScript.header.refreshTimeSeconds
                     ? `${selectedScript.header.refreshTimeSeconds}s`
-                    : 'Manual'}
+                    : t('ui.manual')}
                 </span>
               </div>
             {/if}
             <div class="meta-row">
-              <span class="meta-label">Directory</span>
+              <span class="meta-label">{t('ui.directory')}</span>
               <span class="meta-value mono" title={selectedScript.directoryPath}>
                 {selectedScript.directoryPath}
               </span>
             </div>
             <div class="meta-row">
-              <span class="meta-label">Arguments</span>
+              <span class="meta-label">{t('ui.arguments')}</span>
               <span class="meta-value">{selectedScript.header.arguments.length}</span>
             </div>
           </div>
@@ -513,7 +516,7 @@
           </div>
 
           <div class="card">
-            <div class="card-title">File</div>
+            <div class="card-title">{t('ui.file')}</div>
             <div class="dd-value mono">{selectedIssue.absolutePath}</div>
           </div>
         </div>
@@ -521,12 +524,12 @@
         <div class="empty-state">
           <asyar-icon name="terminal" size={44}></asyar-icon>
           <p class="empty-title">
-            {hasAnyItems ? 'Select a script or issue' : 'No scripts found'}
+            {hasAnyItems ? t('select_script') : t('no_scripts')}
           </p>
           <p class="empty-desc">
             {hasAnyItems
               ? 'Choose a script from the list to inspect or run it.'
-              : 'Add a script directory to start running local scripts.'}
+              : t('no_scripts_description')}
           </p>
           {#if !hasAnyItems}
             <button
@@ -534,7 +537,7 @@
               class="btn-primary"
               onclick={() => void scriptStore.addDirectory()}
             >
-              Add Script Directory
+              {t('act.add_dir')}
             </button>
           {/if}
         </div>

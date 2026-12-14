@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { t } from '../i18n';
+
   interface PlaceholderDef {
     id: string;
     label: string;
@@ -92,9 +94,9 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<div class="picker-popover" role="listbox" aria-label="Insert Placeholder">
+<div class="picker-popover" role="listbox" aria-label={t('ui.insert_placeholder')}>
   <div class="picker-header">
-    <span>Insert Placeholder</span>
+    <span>{t('ui.insert_placeholder')}</span>
     <button type="button" class="picker-close" onclick={onClose} aria-label="Close">×</button>
   </div>
   <div class="picker-list">

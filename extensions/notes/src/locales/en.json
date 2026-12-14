@@ -1,0 +1,39 @@
+{
+  "title": "Notes",
+  "no_notes": "No notes yet",
+  "select_note": "Select a note",
+  "no_notes_description": "Write your first note — it saves as you type.",
+  "select_note_description": "Choose a note from the list to read or edit it.",
+  "no_other_notes": "No other notes yet",
+  "link_to_note": "Link to note",
+  "act": {
+    "new": "New Note",
+    "new_desc": "Create a new note",
+    "pin": "Pin/Unpin Note",
+    "pin_note": "Pin Note",
+    "unpin_note": "Unpin Note",
+    "pin_desc": "Pin or unpin the selected note to keep it at the top",
+    "duplicate": "Duplicate Note",
+    "duplicate_desc": "Create a duplicate of the selected note",
+    "copy_md": "Copy as Markdown",
+    "copy_md_desc": "Copy the selected note to the clipboard as Markdown",
+    "stick": "Stick to Desktop",
+    "stick_desc": "Pin this note to your desktop as a floating window",
+    "export_md": "Export as Markdown…",
+    "export_md_desc": "Save the selected note as a .md file and reveal it",
+    "delete": "Delete Note",
+    "delete_desc": "Delete the selected note"
+  },
+  "ui": {
+    "all": "All Notes",
+    "untitled": "Untitled Note",
+    "body_placeholder": "Start writing… ⌘Enter follows a [[link]] under the cursor.",
+    "linked_mentions": "Linked Mentions",
+    "create_first": "Create your first note",
+    "words": "Words",
+    "characters": "Characters",
+    "modified": "Modified",
+    "mentions": "Mentions"
+  },
+  "category": "Notes"
+}

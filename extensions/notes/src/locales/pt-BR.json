@@ -1,0 +1,39 @@
+{
+  "title": "Notas",
+  "no_notes": "Nenhuma nota ainda",
+  "select_note": "Selecione uma nota",
+  "no_notes_description": "Escreva sua primeira nota — ela é salva conforme você digita.",
+  "select_note_description": "Escolha uma nota da lista para ler ou editar.",
+  "no_other_notes": "Nenhuma outra nota ainda",
+  "link_to_note": "Link para a nota",
+  "act": {
+    "new": "Nova nota",
+    "new_desc": "Criar uma nova nota",
+    "pin": "Fixar/desafixar nota",
+    "pin_note": "Fixar nota",
+    "unpin_note": "Desafixar nota",
+    "pin_desc": "Fixar ou desafixar a nota selecionada para mantê-la no topo",
+    "duplicate": "Duplicar nota",
+    "duplicate_desc": "Criar uma cópia da nota selecionada",
+    "copy_md": "Copiar como Markdown",
+    "copy_md_desc": "Copiar a nota selecionada para a área de transferência como Markdown",
+    "stick": "Fixar na área de trabalho",
+    "stick_desc": "Fixar esta nota na área de trabalho como uma janela flutuante",
+    "export_md": "Exportar como Markdown…",
+    "export_md_desc": "Salvar a nota selecionada como arquivo .md e mostrá-lo",
+    "delete": "Excluir nota",
+    "delete_desc": "Excluir a nota selecionada"
+  },
+  "ui": {
+    "all": "Todas as notas",
+    "untitled": "Nota sem título",
+    "body_placeholder": "Comece a escrever… ⌘Enter segue um [[link]] sob o cursor.",
+    "linked_mentions": "Menções vinculadas",
+    "create_first": "Crie sua primeira nota",
+    "words": "Palavras",
+    "characters": "Caracteres",
+    "modified": "Modificado em",
+    "mentions": "Menções"
+  },
+  "category": "Notas"
+}

@@ -2,12 +2,14 @@
   import { onMount, untrack } from 'svelte';
   import {
     ActionContext,
+    environment,
     type AiBuildJob,
     type ExtensionContext,
     type IActionService,
     type IFeedbackService,
     type ReadyBuilderProviderSummary,
   } from 'asyar-sdk/contracts';
+  import { t } from '../i18n';
   import { getExtBuilderService } from '../extBuilderState';
 
   interface Props {
@@ -31,6 +33,7 @@
   let startingLabel = $state('Starting…');
 
   onMount(() => {
+    void environment.getEnvironment().catch(() => {});
     let active = true;
 
     void extBuilder
@@ -79,7 +82,7 @@
     ) {
       const isIdle = status === null;
       const actionId = isIdle ? `${extensionId}:start-build` : `${extensionId}:send-answer`;
-      const label = isIdle ? 'Build Extension' : 'Send Answer';
+      const label = isIdle ? t('view.build') : t('view.send_answer');
       untrack(() => {
         actions.registerAction({
           id: actionId,
@@ -89,7 +92,7 @@
           disabled: isIdle ? promptEmpty || starting : answerEmpty,
           shortcut: 'Mod+Enter',
           primary: true,
-          category: 'Developer Tools',
+          category: t('category'),
           extensionId,
           context: ActionContext.EXTENSION_VIEW,
           execute: async () => {
@@ -111,10 +114,10 @@
       untrack(() => {
         actions.registerAction({
           id: cancelId,
-          title: 'Cancel Build',
-          label: 'Cancel Build',
+          title: t('action_cancel_build'),
+          label: t('action_cancel_build'),
           icon: 'icon:scissors',
-          category: 'Developer Tools',
+          category: t('category'),
           extensionId,
           context: ActionContext.EXTENSION_VIEW,
           execute: async () => {
@@ -133,12 +136,12 @@
       untrack(() => {
         actions.registerAction({
           id: yesId,
-          title: 'Yes',
-          label: 'Yes',
+          title: t('view.yes'),
+          label: t('view.yes'),
           icon: 'icon:check',
           shortcut: 'Enter',
           primary: true,
-          category: 'Developer Tools',
+          category: t('category'),
           extensionId,
           context: ActionContext.EXTENSION_VIEW,
           execute: async () => {
@@ -147,10 +150,10 @@
         });
         actions.registerAction({
           id: noId,
-          title: 'No',
-          label: 'No',
+          title: t('view.no'),
+          label: t('view.no'),
           icon: 'icon:cross',
-          category: 'Developer Tools',
+          category: t('category'),
           extensionId,
           context: ActionContext.EXTENSION_VIEW,
           execute: async () => {
@@ -173,12 +176,12 @@
       untrack(() => {
         actions.registerAction({
           id: openEditorId,
-          title: 'Open in Editor',
-          label: 'Open in Editor',
+          title: t('action_open_in_editor'),
+          label: t('action_open_in_editor'),
           icon: 'icon:terminal',
           shortcut: 'Mod+O',
           primary: true,
-          category: 'Developer Tools',
+          category: t('category'),
           extensionId,
           context: ActionContext.EXTENSION_VIEW,
           execute: async () => {
@@ -187,10 +190,10 @@
         });
         actions.registerAction({
           id: buildAnotherId,
-          title: 'Build Another',
-          label: 'Build Another',
+          title: t('action_build_another'),
+          label: t('action_build_another'),
           icon: 'icon:sparkles',
-          category: 'Developer Tools',
+          category: t('category'),
           extensionId,
           context: ActionContext.EXTENSION_VIEW,
           execute: async () => {
@@ -199,10 +202,10 @@
         });
         actions.registerAction({
           id: publishId,
-          title: 'Publish to Store',
-          label: 'Publish to Store',
+          title: t('action_publish_store'),
+          label: t('action_publish_store'),
           icon: 'icon:cloud-upload',
-          category: 'Developer Tools',
+          category: t('category'),
           extensionId,
           context: ActionContext.EXTENSION_VIEW,
           execute: async () => {
@@ -224,11 +227,11 @@
       untrack(() => {
         actions.registerAction({
           id: retryId,
-          title: 'Retry Build',
-          label: 'Retry Build',
+          title: t('action_retry_build'),
+          label: t('action_retry_build'),
           icon: 'icon:refresh',
           primary: true,
-          category: 'Developer Tools',
+          category: t('category'),
           extensionId,
           context: ActionContext.EXTENSION_VIEW,
           execute: async () => {
@@ -238,10 +241,10 @@
         });
         actions.registerAction({
           id: startOverId,
-          title: 'Start Over',
-          label: 'Start Over',
+          title: t('action_start_over'),
+          label: t('action_start_over'),
           icon: 'icon:trash',
-          category: 'Developer Tools',
+          category: t('category'),
           extensionId,
           context: ActionContext.EXTENSION_VIEW,
           execute: async () => {
@@ -319,23 +322,22 @@
   <div class="form-body custom-scrollbar">
     {#if !job}
       <div class="header">
-        <h1 class="text-page-title">Build Extension with AI</h1>
-        <p class="text-subtitle">Describe an extension in plain English and AI will build it</p>
+        <h1 class="text-page-title">{t('view.title')}</h1>
+        <p class="text-subtitle">{t('view.subtitle')}</p>
       </div>
 
       <div class="warning-banner">
-        AI-generated extensions run locally with the permissions you approve. Review generated code
-        before publishing.
+        {t('view.warning')}
       </div>
 
       <p class="text-caption">
-        Tip: Mention APIs, shortcuts, or search behavior you want included.
+        {t('view.tip')}
       </p>
 
       <div class="fields">
         {#if readyProviders.length > 0}
           <label class="form-field">
-            <span class="field-label">AI Provider</span>
+            <span class="field-label">{t('view.provider_label')}</span>
             <select
               bind:value={selectedProviderId}
               disabled={isStarting}
@@ -351,10 +353,10 @@
         {/if}
 
         <label class="form-field">
-          <span class="field-label">What should the extension do?</span>
+          <span class="field-label">{t('view.prompt_label')}</span>
           <textarea
             bind:value={prompt}
-            placeholder="e.g. A Pomodoro timer with desktop notifications and a status bar countdown..."
+            placeholder={t('view.prompt_placeholder')}
             rows={4}
             autocomplete="off"
             onfocus={handleFocus}
@@ -376,12 +378,12 @@
       </div>
     {:else if job.status === 'working'}
       <div class="header">
-        <h1 class="text-page-title">Building Extension…</h1>
-        <p class="text-subtitle">This can take a minute while dependencies install and tests run</p>
+        <h1 class="text-page-title">{t('view.building')}</h1>
+        <p class="text-subtitle">{t('view.building_hint')}</p>
       </div>
 
       {#if job.steps.length > 0}
-        <ol class="step-list" aria-label="Build progress">
+        <ol class="step-list" aria-label={t('view.progress_aria')}>
           {#each job.steps as step, i}
             <li class="step-item" class:step-latest={i === job.steps.length - 1}>
               <span class="step-label">{step.label}</span>
@@ -396,19 +398,19 @@
           {job.steps.length === 1 ? 'step' : 'steps'} completed
         </p>
       {:else}
-        <p class="text-caption">Starting…</p>
+        <p class="text-caption">{t('view.starting')}</p>
       {/if}
     {:else if job.status === 'waiting' && job.pendingQuestion}
       <div class="header">
-        <h1 class="text-page-title">Input Needed</h1>
+        <h1 class="text-page-title">{t('view.input_needed')}</h1>
       </div>
 
       {#if job.pendingQuestion.inputKind === 'confirm'}
         <p class="confirm-prompt">{job.pendingQuestion.prompt}</p>
         <div class="confirm-actions">
-          <button type="button" class="btn" onclick={() => void onConfirm('no')}>No</button>
+          <button type="button" class="btn" onclick={() => void onConfirm('no')}>{t('view.no')}</button>
           <button type="button" class="btn btn-primary" onclick={() => void onConfirm('yes')}>
-            Yes
+            {t('view.yes')}
           </button>
         </div>
       {:else}
@@ -441,28 +443,28 @@
       {/if}
     {:else if job.status === 'done' && job.result}
       <div class="header">
-        <h1 class="text-page-title">Extension Ready</h1>
-        <p class="text-subtitle">Your new extension has been built and registered in Asyar</p>
+        <h1 class="text-page-title">{t('view.ready')}</h1>
+        <p class="text-subtitle">{t('view.ready_desc')}</p>
       </div>
 
       <div class="result-card">
         <div class="result-row">
-          <span class="result-label">Extension ID</span>
+          <span class="result-label">{t('view.extension_id')}</span>
           <code class="result-value text-mono">{job.result.extensionId}</code>
         </div>
         <div class="result-divider"></div>
         <div class="result-row">
-          <span class="result-label">Smoke Test</span>
+          <span class="result-label">{t('view.smoke_test')}</span>
           <span class="result-value">{job.result.smokeSummary}</span>
         </div>
       </div>
 
       <p class="text-caption">
-        Press <kbd class="kbd">⌘K</kbd> to open in editor, build another, or publish to the store.
+        {t('view.ready_pre')} <kbd class="kbd">⌘K</kbd> {t('view.ready_post')}
       </p>
     {:else if job.status === 'failed' && job.failure}
       <div class="header">
-        <h1 class="text-page-title">Build Failed</h1>
+        <h1 class="text-page-title">{t('view.failed')}</h1>
         <p class="text-subtitle">
           <span class="text-mono">{job.failure.step}</span>: {job.failure.error}
         </p>
@@ -470,13 +472,13 @@
 
       {#if job.failure.log}
         <div class="log-section">
-          <span class="section-header">Build Log</span>
+          <span class="section-header">{t('view.build_log')}</span>
           <pre class="build-log custom-scrollbar">{job.failure.log}</pre>
         </div>
       {/if}
 
       <p class="text-caption">
-        Press <kbd class="kbd">⌘K</kbd> to retry the build or start over.
+        {t('view.failed_pre')}<kbd class="kbd">⌘K</kbd>{t('view.failed_post')}
       </p>
     {/if}
   </div>

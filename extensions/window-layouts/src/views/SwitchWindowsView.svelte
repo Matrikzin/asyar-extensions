@@ -2,6 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import {
     ActionContext,
+    environment,
     type AppWindowInfo,
     type IActionService,
     type IFeedbackService,
@@ -9,6 +10,7 @@
   } from 'asyar-sdk/contracts';
   import type { ExtensionContext } from 'asyar-sdk/view';
   import manifest from '../../manifest.json';
+  import { t } from '../i18n';
 
   interface Props {
     context: ExtensionContext;
@@ -53,7 +55,7 @@
       windows = await windowService.listWindows();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      await feedback.showHUD(`Failed to list windows: ${msg}`, { severity: 'error' });
+      await feedback.showHUD(t('ui.list_failed', { error: msg }), { severity: 'error' });
     } finally {
       isLoading = false;
     }
@@ -64,7 +66,7 @@
       await windowService.focusWindow(id);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      await feedback.showHUD(`Failed to switch window: ${msg}`, { severity: 'error' });
+      await feedback.showHUD(t('ui.switch_failed', { error: msg }), { severity: 'error' });
     }
   }
 
@@ -74,7 +76,7 @@
       await refreshWindows();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      await feedback.showHUD(`Failed to close window: ${msg}`, { severity: 'error' });
+      await feedback.showHUD(t('ui.close_failed', { error: msg }), { severity: 'error' });
     }
   }
 
@@ -96,7 +98,7 @@
     if (current) {
       actions.registerAction({
         id: 'window-layouts:switch-focus',
-        title: 'Switch to Window',
+        title: t('focus_window'),
         icon: 'icon:arrow-right',
         shortcut: 'Enter',
         primary: true,
@@ -106,7 +108,7 @@
       });
       actions.registerAction({
         id: 'window-layouts:switch-close',
-        title: 'Close Window',
+        title: t('close_window'),
         icon: 'icon:x',
         shortcut: 'Control+W',
         destructive: true,
@@ -128,6 +130,7 @@
   });
 
   onMount(() => {
+    void environment.getEnvironment().catch(() => {});
     void refreshWindows();
     searchInputEl?.focus();
   });
@@ -176,7 +179,7 @@
       autocorrect="off"
       autocapitalize="off"
       spellcheck={false}
-      placeholder="Filter open windows by app or title…"
+      placeholder={t('search_windows_placeholder')}
       bind:value={searchQuery}
     />
     <button type="button" class="refresh-btn" onclick={refreshWindows}>Refresh</button>
@@ -186,7 +189,7 @@
     <div class="state-msg">Loading open windows…</div>
   {:else if filteredWindows.length === 0}
     <div class="state-msg">
-      {searchQuery.trim() ? 'No matching open windows' : 'No open windows found'}
+      {searchQuery.trim() ? t('no_matching_windows') : t('no_windows')}
     </div>
   {:else}
     <div class="window-list" bind:this={listEl} role="listbox" aria-label="Open Windows">
@@ -216,10 +219,10 @@
           </div>
           <div class="win-badges">
             {#if win.isFocused}
-              <span class="badge active">Focused</span>
+              <span class="badge active">{t('badge_active')}</span>
             {/if}
             {#if win.isMinimized}
-              <span class="badge">Minimized</span>
+              <span class="badge">{t('badge_minimized')}</span>
             {/if}
             <button
               type="button"

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount, tick } from 'svelte';
   import { ActionContext, type IActionService } from 'asyar-sdk/contracts';
+  import { t } from '../i18n';
   import { noteStore, type Note } from '../noteStore.svelte';
   import { noteViewState } from '../noteViewState.svelte';
   import { extractTags, findWikilinkAtCursor } from '../noteLinks';
@@ -183,7 +184,7 @@
 <div class="form-view" data-no-focus-steal>
   <div class="form-view-body custom-scrollbar">
     <div class="form-view-header">
-      <h2 class="form-title">{isEdit ? 'Edit Note' : 'New Note'}</h2>
+      <h2 class="form-title">{isEdit ? 'Edit Note' : t('act.new')}</h2>
     </div>
 
     <div class="field">
@@ -196,7 +197,7 @@
         spellcheck="true"
         bind:this={titleEl}
         bind:value={formTitle}
-        placeholder="Untitled Note"
+        placeholder={t('ui.untitled')}
       />
     </div>
 

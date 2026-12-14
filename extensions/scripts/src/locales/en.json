@@ -1,0 +1,32 @@
+{
+  "title": "Scripts",
+  "no_scripts": "No scripts found",
+  "no_scripts_description": "Executable files from watched directories appear here.",
+  "select_script": "Select a script or issue",
+  "act": {
+    "run": "Run Script",
+    "run_desc": "Run the selected script",
+    "reveal": "Reveal in File Manager",
+    "reveal_desc": "Show the selected file in its folder",
+    "copy_path": "Copy Path",
+    "copy_path_desc": "Copy the selected file path",
+    "rescan": "Rescan Scripts",
+    "rescan_desc": "Refresh scripts and diagnostics now",
+    "add_dir": "Add Script Directory",
+    "add_dir_desc": "Choose another directory to watch",
+    "make_exec": "Make Executable",
+    "make_exec_desc": "Allow the selected script file to run"
+  },
+  "ui": {
+    "list_aria": "Scripts and issues",
+    "issues": "Issues",
+    "config": "Configuration",
+    "file": "File",
+    "directory": "Directory",
+    "arguments": "Arguments",
+    "mode": "Mode",
+    "refresh": "Refresh",
+    "manual": "Manual"
+  },
+  "category": "Scripts"
+}

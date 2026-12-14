@@ -1,0 +1,32 @@
+{
+  "title": "脚本",
+  "no_scripts": "未找到脚本",
+  "no_scripts_description": "被监视目录中的可执行文件会显示在这里。",
+  "select_script": "选择一个脚本或问题项",
+  "act": {
+    "run": "运行脚本",
+    "run_desc": "运行所选脚本",
+    "reveal": "在文件管理器中显示",
+    "reveal_desc": "在所在文件夹中显示所选文件",
+    "copy_path": "复制路径",
+    "copy_path_desc": "复制所选文件的路径",
+    "rescan": "重新扫描脚本",
+    "rescan_desc": "立即刷新脚本和诊断信息",
+    "add_dir": "添加脚本目录",
+    "add_dir_desc": "选择另一个要监视的目录",
+    "make_exec": "设为可执行",
+    "make_exec_desc": "允许所选脚本文件运行"
+  },
+  "ui": {
+    "list_aria": "脚本与问题",
+    "issues": "问题",
+    "config": "配置",
+    "file": "文件",
+    "directory": "目录",
+    "arguments": "参数",
+    "mode": "模式",
+    "refresh": "刷新",
+    "manual": "手动"
+  },
+  "category": "脚本"
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Scripts",
+  "no_scripts": "Nenhum script encontrado",
+  "no_scripts_description": "Arquivos executáveis dos diretórios monitorados aparecerão aqui.",
+  "select_script": "Selecione um script ou item",
+  "act": {
+    "run": "Executar script",
+    "run_desc": "Executar o script selecionado",
+    "reveal": "Mostrar no gerenciador de arquivos",
+    "reveal_desc": "Mostrar o arquivo selecionado em sua pasta",
+    "copy_path": "Copiar caminho",
+    "copy_path_desc": "Copiar o caminho do arquivo selecionado",
+    "rescan": "Reanalisar scripts",
+    "rescan_desc": "Atualizar scripts e diagnósticos agora",
+    "add_dir": "Adicionar diretório de scripts",
+    "add_dir_desc": "Escolher outro diretório para monitorar",
+    "make_exec": "Tornar executável",
+    "make_exec_desc": "Permitir a execução do arquivo de script selecionado"
+  },
+  "ui": {
+    "list_aria": "Scripts e problemas",
+    "issues": "Problemas",
+    "config": "Configuração",
+    "file": "Arquivo",
+    "directory": "Diretório",
+    "arguments": "Argumentos",
+    "mode": "Modo",
+    "refresh": "Atualização",
+    "manual": "Manual"
+  },
+  "category": "Scripts"
+}

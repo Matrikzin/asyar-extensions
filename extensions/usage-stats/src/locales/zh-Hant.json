@@ -1,0 +1,22 @@
+{
+  "no_usage": "暫無使用記錄",
+  "no_usage_description": "執行一些命令後，你的統計資訊會顯示在這裡。",
+  "act": {
+    "send": "立即傳送使用情況",
+    "send_desc": "立即向 Asyar 傳送今天的匿名使用情況快照",
+    "failed": "傳送使用情況失敗，請再試一次。"
+  },
+  "sent": "已傳送使用情況（{count} {unit}）",
+  "event_one": "個事件",
+  "event_other": "個事件",
+  "ui": {
+    "title": "使用統計",
+    "most_used": "最常用"
+  },
+  "send_confirm": {
+    "title": "傳送使用資料？",
+    "message": "使用資料分享已關閉。這會向 Asyar 一次性傳送今天的匿名使用快照。",
+    "confirm": "傳送"
+  },
+  "category": "使用統計"
+}

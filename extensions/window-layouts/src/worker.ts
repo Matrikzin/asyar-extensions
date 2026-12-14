@@ -1,4 +1,8 @@
-import { ExtensionContext as WorkerExtensionContext, extensionBridge } from 'asyar-sdk/worker';
+import {
+  environment,
+  ExtensionContext as WorkerExtensionContext,
+  extensionBridge,
+} from 'asyar-sdk/worker';
 import type {
   DynamicCommandRegistration,
   Extension,
@@ -10,6 +14,7 @@ import type {
   WindowBounds,
 } from 'asyar-sdk/contracts';
 import manifest from '../manifest.json';
+import { t } from './i18n';
 import { matchWindowForSlot, pctToBounds } from './lib/geometry';
 import { loadLayouts } from './lib/storage';
 import type { WindowLayout } from './lib/types';
@@ -69,7 +74,7 @@ async function applyPresetCommand(presetId: string): Promise<void> {
     await feedback.showHUD(formatPresetLabel(presetId));
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
-    await feedback.showHUD(`Failed to apply layout: ${msg}`);
+    await feedback.showHUD(t('err_apply_detail', { detail: msg }));
   }
 }
 
@@ -77,7 +82,7 @@ async function restorePreviousBounds(): Promise<void> {
   try {
     const raw = await storage.get(PREVIOUS_BOUNDS_KEY);
     if (!raw) {
-      await feedback.showHUD('Nothing to restore');
+      await feedback.showHUD(t('nothing_restore'));
       return;
     }
     const prev = (typeof raw === 'string' ? JSON.parse(raw) : raw) as WindowBounds;
@@ -85,7 +90,7 @@ async function restorePreviousBounds(): Promise<void> {
     await feedback.showHUD('Restored');
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
-    await feedback.showHUD(`Failed to restore window: ${msg}`);
+    await feedback.showHUD(t('err_restore_detail', { detail: msg }));
   }
 }
 
@@ -158,6 +163,7 @@ void syncDynamicCommands();
 class WindowLayoutsExtension implements Extension {
   async initialize(_c: ExtensionContext): Promise<void> {}
   async activate(): Promise<void> {
+    void environment.getEnvironment().catch(() => {});
     await syncDynamicCommands();
   }
   async deactivate(): Promise<void> {}

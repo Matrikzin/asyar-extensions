@@ -1,4 +1,8 @@
-import { ExtensionContext as WorkerExtensionContext, extensionBridge } from 'asyar-sdk/worker';
+import {
+  environment,
+  ExtensionContext as WorkerExtensionContext,
+  extensionBridge,
+} from 'asyar-sdk/worker';
 import type {
   IActionService,
   IClipboardHistoryService,
@@ -36,6 +40,7 @@ extensionBridge.registerExtensionImplementation(extensionId, urlOpenerExtension)
 
 void (async () => {
   try {
+    void environment.getEnvironment().catch(() => {});
     await urlOpenerExtension.activate();
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);

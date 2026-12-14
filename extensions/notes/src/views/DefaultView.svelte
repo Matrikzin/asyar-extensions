@@ -2,6 +2,7 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import {
     ActionContext,
+    environment,
     type IActionService,
     type IClipboardService,
     type IFeedbackService,
@@ -13,6 +14,7 @@
     sanitizeHtml,
   } from 'asyar-sdk/preview';
   import { onKey, onSearch, type ExtensionContext } from 'asyar-sdk/view';
+  import { t } from '../i18n';
   import { noteStore, type Note } from '../noteStore.svelte';
   import { noteViewState } from '../noteViewState.svelte';
   import { extractTags } from '../noteLinks';
@@ -141,8 +143,8 @@
         icon: 'icon:plus',
         shortcut: 'Enter',
         primary: true,
-        description: 'Create your first note',
-        category: 'Notes',
+        description: t('ui.create_first'),
+        category: t('category'),
         extensionId,
         context: ActionContext.EXTENSION_VIEW,
         execute: () => {
@@ -152,12 +154,12 @@
     }
     actions.registerAction({
       id: `${extensionId}:add`,
-      title: 'New Note',
-      label: 'New Note',
+      title: t('act.new'),
+      label: t('act.new'),
       icon: 'icon:plus',
       shortcut: 'Mod+N',
-      description: 'Create a new blank note',
-      category: 'Notes',
+      description: t('act.new_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: () => {
@@ -185,12 +187,12 @@
     });
     actions.registerAction({
       id: `${extensionId}:duplicate`,
-      title: 'Duplicate Note',
-      label: 'Duplicate Note',
+      title: t('act.duplicate'),
+      label: t('act.duplicate'),
       icon: 'icon:layers',
       shortcut: 'Mod+D',
-      description: 'Create a copy of the selected note',
-      category: 'Notes',
+      description: t('act.duplicate_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -211,12 +213,12 @@
     });
     actions.registerAction({
       id: `${extensionId}:copy-markdown`,
-      title: 'Copy as Markdown',
-      label: 'Copy as Markdown',
+      title: t('act.copy_md'),
+      label: t('act.copy_md'),
       icon: 'icon:copy',
       shortcut: 'Mod+Shift+C',
-      description: 'Copy the note content as Markdown',
-      category: 'Notes',
+      description: t('act.copy_md_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -226,11 +228,11 @@
     });
     actions.registerAction({
       id: `${extensionId}:stick-to-desktop`,
-      title: 'Stick to Desktop',
-      label: 'Stick to Desktop',
+      title: t('act.stick'),
+      label: t('act.stick'),
       icon: 'icon:pin',
-      description: 'Toggle a floating sticky note window on your desktop',
-      category: 'Notes',
+      description: t('act.stick_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -247,11 +249,11 @@
     });
     actions.registerAction({
       id: `${extensionId}:export-markdown`,
-      title: 'Export as Markdown',
-      label: 'Export as Markdown',
+      title: t('act.export_md'),
+      label: t('act.export_md'),
       icon: 'icon:download',
-      description: 'Save the selected note as a .md file',
-      category: 'Notes',
+      description: t('act.export_md_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -263,12 +265,12 @@
     });
     actions.registerAction({
       id: `${extensionId}:delete`,
-      title: 'Delete Note',
-      label: 'Delete Note',
+      title: t('act.delete'),
+      label: t('act.delete'),
       icon: 'icon:trash',
       shortcut: 'Control+X',
-      description: 'Permanently delete the selected note',
-      category: 'Notes',
+      description: t('act.delete_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       confirm: true,
@@ -328,12 +330,12 @@
       if (pinned === false) {
         actions.registerAction({
           id: `${extensionId}:pin`,
-          title: 'Pin Note',
-          label: 'Pin Note',
+          title: t('act.pin_note'),
+          label: t('act.pin_note'),
           icon: 'icon:pin',
           shortcut: 'Mod+.',
-          description: 'Pin or unpin the selected note',
-          category: 'Notes',
+          description: t('act.pin_desc'),
+          category: t('category'),
           extensionId,
           context: ActionContext.EXTENSION_VIEW,
           execute: async () => {
@@ -344,12 +346,12 @@
       } else if (pinned === true) {
         actions.registerAction({
           id: `${extensionId}:unpin`,
-          title: 'Unpin Note',
-          label: 'Unpin Note',
+          title: t('act.unpin_note'),
+          label: t('act.unpin_note'),
           icon: 'icon:pin',
           shortcut: 'Mod+.',
-          description: 'Pin or unpin the selected note',
-          category: 'Notes',
+          description: t('act.pin_desc'),
+          category: t('category'),
           extensionId,
           context: ActionContext.EXTENSION_VIEW,
           execute: async () => {
@@ -403,6 +405,7 @@
   let stopNotesChanged: (() => void) | null = null;
 
   onMount(() => {
+    void environment.getEnvironment().catch(() => {});
     void noteStore.reload();
     stopSearch = onSearch((query) => {
       if (!isFormMode) {
@@ -464,7 +467,7 @@
               <asyar-icon name="file-text" size="16"></asyar-icon>
             </span>
             <span class="row-content">
-              <span class="row-title">{note.title || 'Untitled Note'}</span>
+              <span class="row-title">{note.title || t('ui.untitled')}</span>
               {#if previewOf(note.body)}
                 <span class="row-subtitle">{previewOf(note.body)}</span>
               {/if}
@@ -491,7 +494,7 @@
       {#if selectedNote}
         <div class="note-preview custom-scrollbar">
           <div class="note-preview-header">
-            <h1 class="note-preview-title">{selectedNote.title || 'Untitled Note'}</h1>
+            <h1 class="note-preview-title">{selectedNote.title || t('ui.untitled')}</h1>
             <button
               type="button"
               class="btn-secondary btn-compact"
@@ -521,10 +524,10 @@
 
           {#if backlinks.length > 0}
             <div class="backlinks-section">
-              <div class="backlinks-header">Linked Mentions</div>
+              <div class="backlinks-header">{t('ui.linked_mentions')}</div>
               {#each backlinks as n (n.id)}
                 <button type="button" class="backlink-item" onclick={() => jumpToNote(n.id)}>
-                  {n.title || 'Untitled Note'}
+                  {n.title || t('ui.untitled')}
                 </button>
               {/each}
             </div>
@@ -535,22 +538,22 @@
           <div class="metadata-header">Information</div>
           <div class="metadata-items">
             <div class="metadata-row">
-              <span class="metadata-label">Words</span>
+              <span class="metadata-label">{t('ui.words')}</span>
               <span class="metadata-value">{wordCount.toLocaleString()}</span>
             </div>
             <div class="metadata-row">
-              <span class="metadata-label">Characters</span>
+              <span class="metadata-label">{t('ui.characters')}</span>
               <span class="metadata-value">{charCount.toLocaleString()}</span>
             </div>
             <div class="metadata-row">
-              <span class="metadata-label">Modified</span>
+              <span class="metadata-label">{t('ui.modified')}</span>
               <span class="metadata-value" title={new Date(selectedNote.updatedAt).toLocaleString()}>
                 {relativeTime(selectedNote.updatedAt)}
               </span>
             </div>
             {#if backlinks.length > 0}
               <div class="metadata-row">
-                <span class="metadata-label">Mentions</span>
+                <span class="metadata-label">{t('ui.mentions')}</span>
                 <span class="metadata-value">{String(backlinks.length)}</span>
               </div>
             {/if}
@@ -567,12 +570,12 @@
             />
           </svg>
           <div class="empty-title">
-            {filteredNotes.length === 0 ? 'No notes yet' : 'Select a note'}
+            {filteredNotes.length === 0 ? t('no_notes') : t('select_note')}
           </div>
           <div class="empty-desc">
             {filteredNotes.length === 0
-              ? 'Create your first note to get started'
-              : 'Choose a note from the list to view or edit it'}
+              ? t('no_notes_description')
+              : t('select_note_description')}
           </div>
           {#if filteredNotes.length === 0}
             <button
@@ -580,7 +583,7 @@
               class="btn-primary"
               onclick={() => noteViewState.startCreate()}
             >
-              Create First Note
+              {t('ui.create_first')}
             </button>
           {/if}
         </div>

@@ -13,6 +13,7 @@
   import { portalStore } from '../portalStore.svelte';
   import { portalViewState } from '../portalViewState.svelte';
   import { tokenizePortalLink } from '../portalPlaceholders';
+  import { t } from '../i18n';
   import PlaceholderPicker from './PlaceholderPicker.svelte';
 
   interface Props {
@@ -211,7 +212,7 @@
         icon: 'icon:check',
         shortcut: 'Mod+Enter',
         primary: true,
-        category: 'Portals',
+        category: t('category'),
         extensionId,
         context: ActionContext.EXTENSION_VIEW,
         execute: async () => {
@@ -222,11 +223,11 @@
       });
       actions.registerAction({
         id: `${extensionId}:insert-placeholder`,
-        title: 'Insert Placeholder',
-        label: 'Insert Placeholder',
+        title: t('ui.insert_placeholder'),
+        label: t('ui.insert_placeholder'),
         icon: 'icon:code',
         shortcut: 'Mod+Shift+P',
-        category: 'Portals',
+        category: t('category'),
         extensionId,
         context: ActionContext.EXTENSION_VIEW,
         execute: () => openPickerViaButton(),
@@ -237,7 +238,7 @@
         label: 'Cancel',
         icon: 'icon:x',
         shortcut: 'Escape',
-        category: 'Portals',
+        category: t('category'),
         extensionId,
         context: ActionContext.EXTENSION_VIEW,
         execute: () => handleCancel(),
@@ -436,7 +437,7 @@
             type="button"
             class="inline-icon-btn"
             tabindex={-1}
-            title="Insert Placeholder"
+            title={t('ui.insert_placeholder')}
             onclick={openPickerViaButton}
           >
             <asyar-icon name="dev-tools" size={14}></asyar-icon>
@@ -445,7 +446,7 @@
             type="button"
             class="inline-icon-btn"
             tabindex={-1}
-            title="Choose File or Folder"
+            title={t('ui.choose_file_or_folder')}
             onclick={handleBrowsePath}
           >
             <asyar-icon name="folder" size={14}></asyar-icon>

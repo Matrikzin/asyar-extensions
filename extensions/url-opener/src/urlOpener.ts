@@ -9,6 +9,7 @@ import {
   type ILogService,
   type IOpenerService,
 } from 'asyar-sdk/contracts';
+import { t } from './i18n';
 import { parseUrl } from './parseUrl';
 
 export const URL_ROW_ID = 'url_opener_open';
@@ -63,20 +64,20 @@ export class UrlOpenerExtension implements Extension {
       {
         id: URL_ROW_ID,
         score: 1.0,
-        title: 'Open in Browser',
+        title: t('open_in_browser'),
         subtitle: url,
         type: 'result',
         icon: 'icon:globe',
         priority: 'top',
-        primaryActionLabel: 'Open',
+        primaryActionLabel: t('open'),
         action: () => {},
         actionId: OPEN_URL_ACTION_ID,
         actionPayload: { url },
         actions: [
           {
             id: 'url-opener:copy-url',
-            label: 'Copy URL',
-            description: 'Copy URL to clipboard',
+            label: t('copy_url'),
+            description: t('copy_url_desc'),
             icon: 'icon:copy',
             shortcut: 'Mod+Shift+C',
             actionId: COPY_URL_ACTION_ID,
@@ -97,7 +98,7 @@ export class UrlOpenerExtension implements Extension {
         kind: 'manual',
         severity: 'error',
         retryable: false,
-        context: { message: `Failed to open ${url}` },
+        context: { message: t('open_failed', { url }) },
         developerDetail: String(err),
       });
     }
@@ -114,6 +115,6 @@ export class UrlOpenerExtension implements Extension {
       createdAt: now,
       favorite: false,
     });
-    await this.deps.feedback.showHUD('Copied URL');
+    await this.deps.feedback.showHUD(t('copied'));
   }
 }

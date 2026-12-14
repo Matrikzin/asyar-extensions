@@ -1,0 +1,22 @@
+{
+  "no_usage": "Nenhum uso ainda",
+  "no_usage_description": "Execute alguns comandos e suas estatísticas aparecerão aqui.",
+  "act": {
+    "send": "Enviar uso agora",
+    "send_desc": "Enviar agora o resumo anônimo de uso de hoje ao Asyar",
+    "failed": "Falha ao enviar o uso. Tente novamente."
+  },
+  "sent": "Uso enviado ({count} {unit})",
+  "event_one": "evento",
+  "event_other": "eventos",
+  "ui": {
+    "title": "Estatísticas de uso",
+    "most_used": "Mais usados"
+  },
+  "send_confirm": {
+    "title": "Enviar dados de uso?",
+    "message": "O compartilhamento de uso está desativado. Isso enviará uma única vez o resumo anônimo de uso de hoje para o Asyar.",
+    "confirm": "Enviar"
+  },
+  "category": "Estatísticas de uso"
+}

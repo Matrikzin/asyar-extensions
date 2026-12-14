@@ -2,6 +2,7 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import {
     ActionContext,
+    environment,
     type IActionService,
     type IApplicationService,
     type IClipboardService,
@@ -10,6 +11,7 @@
     type SearchBarAccessoryDropdownOption,
   } from 'asyar-sdk/contracts';
   import { onKey, onSearch, searchBarAccessory, type ExtensionContext } from 'asyar-sdk/view';
+  import { t } from '../i18n';
   import { portalStore } from '../portalStore.svelte';
   import { ALL_TAGS_VALUE, portalViewState } from '../portalViewState.svelte';
   import { tokenizePortalLink } from '../portalPlaceholders';
@@ -107,13 +109,13 @@
     if (!hasSelection) {
       actions.registerAction({
         id: `${extensionId}:create-empty`,
-        title: 'Add Your First Portal',
-        label: 'Add Your First Portal',
+        title: t('ui.add_first'),
+        label: t('ui.add_first'),
         icon: 'icon:plus',
         shortcut: 'Enter',
         primary: true,
-        description: 'Create your first portal',
-        category: 'Portals',
+        description: t('act.new_desc'),
+        category: t('category'),
         extensionId,
         context: ActionContext.EXTENSION_VIEW,
         execute: () => portalViewState.startCreate(),
@@ -121,23 +123,23 @@
     }
     actions.registerAction({
       id: `${extensionId}:new-portal`,
-      title: 'New Portal',
-      label: 'New Portal',
+      title: t('act.new'),
+      label: t('act.new'),
       icon: 'icon:plus',
       shortcut: 'Mod+N',
-      description: 'Create a new portal',
-      category: 'Portals',
+      description: t('act.new_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: () => portalViewState.startCreate(),
     });
     actions.registerAction({
       id: `${extensionId}:import`,
-      title: 'Import Portals from JSON',
-      label: 'Import Portals from JSON',
+      title: t('act.import'),
+      label: t('act.import'),
       icon: 'icon:download',
-      description: 'Import portals or Raycast quicklinks from a JSON file',
-      category: 'Portals',
+      description: t('act.import_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -162,13 +164,13 @@
 
     actions.registerAction({
       id: `${extensionId}:open`,
-      title: 'Open Portal',
-      label: 'Open Portal',
+      title: t('act.open'),
+      label: t('act.open'),
       icon: 'icon:globe',
       shortcut: 'Enter',
       primary: true,
       description: 'Open this portal',
-      category: 'Portals',
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -179,11 +181,11 @@
 
     actions.registerAction({
       id: `${extensionId}:open-with`,
-      title: 'Open With…',
-      label: 'Open With…',
+      title: t('act.open_with'),
+      label: t('act.open_with'),
       icon: 'icon:terminal',
       description: 'Choose an application to open this portal',
-      category: 'Portals',
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: () => {
@@ -197,12 +199,12 @@
 
     actions.registerAction({
       id: `${extensionId}:edit`,
-      title: 'Edit Portal',
-      label: 'Edit Portal',
+      title: t('action_edit'),
+      label: t('action_edit'),
       icon: 'icon:pencil',
       shortcut: 'Mod+E',
       description: 'Edit this portal',
-      category: 'Portals',
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: () => {
@@ -213,12 +215,12 @@
 
     actions.registerAction({
       id: `${extensionId}:duplicate`,
-      title: 'Duplicate Portal',
-      label: 'Duplicate Portal',
+      title: t('action_duplicate'),
+      label: t('action_duplicate'),
       icon: 'icon:copy',
       shortcut: 'Mod+D',
       description: 'Create a copy of this portal',
-      category: 'Portals',
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -240,12 +242,12 @@
 
     actions.registerAction({
       id: portal.pinned ? `${extensionId}:unpin` : `${extensionId}:pin`,
-      title: portal.pinned ? 'Unpin Portal' : 'Pin Portal',
-      label: portal.pinned ? 'Unpin Portal' : 'Pin Portal',
+      title: portal.pinned ? t('act.unpin') : t('act.pin'),
+      label: portal.pinned ? t('act.unpin') : t('act.pin'),
       icon: 'icon:pin',
       shortcut: 'Mod+Shift+P',
       description: 'Toggle pin status for this portal',
-      category: 'Portals',
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -256,12 +258,12 @@
 
     actions.registerAction({
       id: `${extensionId}:copy-name`,
-      title: 'Copy Name',
-      label: 'Copy Name',
+      title: t('act.copy_name'),
+      label: t('act.copy_name'),
       icon: 'icon:copy',
       shortcut: 'Mod+Shift+C',
       description: 'Copy portal name to clipboard',
-      category: 'Portals',
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -275,12 +277,12 @@
 
     actions.registerAction({
       id: `${extensionId}:copy-link`,
-      title: 'Copy Link',
-      label: 'Copy Link',
+      title: t('act.copy_link'),
+      label: t('act.copy_link'),
       icon: 'icon:link',
       shortcut: 'Mod+Shift+L',
       description: 'Copy portal link to clipboard',
-      category: 'Portals',
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -294,11 +296,11 @@
 
     actions.registerAction({
       id: `${extensionId}:toggle-hide`,
-      title: portal.hiddenInRootSearch ? 'Show in Root Search' : 'Hide in Root Search',
-      label: portal.hiddenInRootSearch ? 'Show in Root Search' : 'Hide in Root Search',
+      title: portal.hiddenInRootSearch ? t('act.show_root') : t('act.hide_root'),
+      label: portal.hiddenInRootSearch ? t('act.show_root') : t('act.hide_root'),
       icon: 'icon:eye',
       description: 'Toggle whether this portal appears in root search',
-      category: 'Portals',
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -309,12 +311,12 @@
 
     actions.registerAction({
       id: `${extensionId}:delete`,
-      title: 'Delete Portal',
-      label: 'Delete Portal',
+      title: t('action_delete'),
+      label: t('action_delete'),
       icon: 'icon:trash',
       shortcut: 'Control+X',
       description: 'Delete this portal permanently',
-      category: 'Portals',
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       confirm: true,
@@ -427,6 +429,7 @@
   let unsubAccessory: (() => void) | null = null;
 
   onMount(async () => {
+    void environment.getEnvironment().catch(() => {});
     await portalStore.init();
 
     try {
@@ -483,9 +486,9 @@
 {:else}
   <div class="view-container">
     <div class="split-layout" class:resizing={isResizing}>
-      <div class="list-pane custom-scrollbar" style:width="{leftWidth}px" bind:this={listEl} role="listbox" aria-label="Portals">
+      <div class="list-pane custom-scrollbar" style:width="{leftWidth}px" bind:this={listEl} role="listbox" aria-label={t('title')}>
         {#if filteredPortals.length === 0}
-          <div class="list-empty">No portals</div>
+          <div class="list-empty">{t('no_portals')}</div>
         {:else}
           {#each filteredPortals as portal, index (portal.id)}
             <button
@@ -590,16 +593,16 @@
           <div class="empty-state">
             <asyar-icon name="link" size={44}></asyar-icon>
             <p class="empty-title">
-              {filteredPortals.length === 0 ? 'No portals yet' : 'Select a portal'}
+              {filteredPortals.length === 0 ? t('no_portals') : t('select_portal')}
             </p>
             <p class="empty-desc">
               {filteredPortals.length === 0
-                ? 'Save URLs, local paths, and deeplinks as named shortcuts.'
-                : 'Choose a portal from the list to view its details.'}
+                ? t('no_portals_description')
+                : t('select_portal_description')}
             </p>
             {#if filteredPortals.length === 0}
               <button type="button" class="btn-primary" onclick={() => portalViewState.startCreate()}>
-                Add Your First Portal
+                {t('ui.add_first')}
               </button>
             {/if}
           </div>
@@ -610,9 +613,9 @@
 {/if}
 
 {#if openWithModalOpen && openWithTarget}
-  <div class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Open Portal With">
+  <div class="modal-backdrop" role="dialog" aria-modal="true" aria-label={t('ui.open_with_title')}>
     <div class="modal-card">
-      <h3 class="modal-title">Open With</h3>
+      <h3 class="modal-title">{t('ui.open_with')}</h3>
       <select class="modal-select" bind:value={openWithChoice}>
         {#each appOptions as opt (opt.value)}
           <option value={opt.value}>{opt.label}</option>
@@ -622,7 +625,7 @@
         <button type="button" class="btn-secondary" onclick={() => (openWithModalOpen = false)}>
           Cancel
         </button>
-        <button type="button" class="btn-primary" onclick={confirmOpenWith}>Open Portal</button>
+        <button type="button" class="btn-primary" onclick={confirmOpenWith}>{t('ui.open_portal_btn')}</button>
       </div>
     </div>
   </div>

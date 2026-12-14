@@ -3,6 +3,7 @@
   import {
     ActionContext,
     ClipboardItemType,
+    environment as sdkEnvironment,
     type ClipboardHistoryItem,
     type IActionService,
     type IAiService,
@@ -11,6 +12,7 @@
     type IWebPreviewService,
     type WebPreviewResult,
   } from 'asyar-sdk/contracts';
+  import { t } from '../i18n';
   import {
     onKey,
     onSearch,
@@ -74,21 +76,7 @@
   } | null>(null);
   let contextMenuEl = $state<HTMLDivElement | null>(null);
 
-  const FILTER_LABELS: Record<string, string> = {
-    'features.clipboard.filter_all_types': 'All Types',
-    'features.clipboard.filter_text': 'Text',
-    'features.clipboard.filter_images': 'Images',
-    'features.clipboard.filter_files': 'Files',
-    'features.clipboard.filter_by_app': 'Filter by App',
-    'features.clipboard.filter_all_apps': 'All Apps',
-    'features.clipboard.filter_by_date': 'Filter by Date',
-    'features.clipboard.filter_all_dates': 'Any Time',
-    'features.clipboard.filter_date_today': 'Today',
-    'features.clipboard.filter_date_yesterday': 'Yesterday',
-    'features.clipboard.filter_date_7d': 'Last 7 Days',
-    'features.clipboard.filter_date_30d': 'Last 30 Days',
-  };
-  const tFilter = (key: string) => FILTER_LABELS[key] ?? key;
+  const tFilter = (key: string) => t(key.replace(/^features\.clipboard\./, ''));
 
   let fileThumbnails = $state<Record<string, string | null>>({});
   let currentFilesContent = '';
@@ -316,8 +304,8 @@
     };
 
     register(`${extensionId}:paste`, {
-      title: 'Paste',
-      label: 'Paste',
+      title: t('paste_action'),
+      label: t('paste_action'),
       icon: 'icon:clipboard',
       shortcut: 'Enter',
       primary: true,
@@ -331,8 +319,8 @@
     });
 
     register(`${extensionId}:copy`, {
-      title: 'Copy to Clipboard',
-      label: 'Copy',
+      title: t('copy_action'),
+      label: t('copy_action'),
       icon: 'icon:copy',
       shortcut: 'Mod+Enter',
       handler: async () => {
@@ -343,8 +331,8 @@
     });
 
     register(`${extensionId}:paste-plain`, {
-      title: 'Paste as Plain Text',
-      label: 'Paste as Plain Text',
+      title: t('act.paste_plain'),
+      label: t('act.paste_plain'),
       icon: 'icon:type',
       shortcut: platform === 'macos' ? 'Control+Mod+Enter' : 'Mod+Shift+Enter',
       handler: async () => {
@@ -353,7 +341,7 @@
     });
 
     register(`${extensionId}:pin`, {
-      title: 'Pin Item',
+      title: t('pin_action'),
       icon: 'icon:pin',
       shortcut: 'Mod+.',
       handler: async () => {
@@ -364,8 +352,8 @@
     });
 
     register(`${extensionId}:rename`, {
-      title: 'Rename',
-      label: 'Rename',
+      title: t('act.rename'),
+      label: t('act.rename'),
       icon: 'icon:pencil',
       shortcut: 'Mod+Shift+E',
       handler: () => {
@@ -374,7 +362,7 @@
     });
 
     register(`${extensionId}:toggle-html`, {
-      title: 'Toggle Rendered HTML',
+      title: t('act.toggle_html'),
       icon: 'icon:eye',
       shortcut: 'Mod+Shift+H',
       handler: () => {
@@ -383,8 +371,8 @@
     });
 
     register(`${extensionId}:open-browser`, {
-      title: 'Open in Browser',
-      label: 'Open in Browser',
+      title: t('act.open_browser'),
+      label: t('act.open_browser'),
       icon: 'icon:link',
       shortcut: 'Mod+O',
       handler: async () => {
@@ -400,8 +388,8 @@
     });
 
     register(`${extensionId}:reveal`, {
-      title: platform === 'macos' ? 'Reveal in Finder' : 'Reveal File',
-      label: platform === 'macos' ? 'Reveal in Finder' : 'Reveal File',
+      title: platform === 'macos' ? t('ui.reveal_title') : 'Reveal File',
+      label: platform === 'macos' ? t('ui.reveal_title') : 'Reveal File',
       icon: 'icon:folder',
       shortcut: 'Mod+R',
       handler: async () => {
@@ -410,8 +398,8 @@
     });
 
     register(`${extensionId}:ocr`, {
-      title: 'Copy Text from Image',
-      label: 'Copy Text from Image',
+      title: t('act.copy_text_from_image'),
+      label: t('act.copy_text_from_image'),
       icon: 'icon:camera',
       shortcut: 'Mod+Shift+C',
       handler: async () => {
@@ -423,7 +411,7 @@
     });
 
     register(`${extensionId}:save-snippet`, {
-      title: 'Save as Snippet',
+      title: t('act.save_snippet'),
       icon: 'icon:scissors',
       shortcut: 'Mod+S',
       handler: async () => {
@@ -441,11 +429,11 @@
     });
 
     register(`${extensionId}:ask-ai`, {
-      title: 'Ask AI about this',
+      title: t('act.ask_ai'),
       icon: 'icon:ai-chat',
       shortcut: 'Mod+I',
       handler: async () => {
-        const text = await assertTextSendable('Ask AI about this');
+        const text = await assertTextSendable(t('act.ask_ai'));
         if (text) {
           await ai.openChat(text);
         }
@@ -453,7 +441,7 @@
     });
 
     register(`${extensionId}:clear-multi`, {
-      title: 'Clear Selection',
+      title: t('act.clear_selection'),
       icon: 'icon:x',
       handler: () => {
         clipboardViewState.clearMultiSelect();
@@ -461,7 +449,7 @@
     });
 
     register(`${extensionId}:delete`, {
-      title: 'Delete',
+      title: t('delete_action'),
       icon: 'icon:trash',
       shortcut: 'Control+X',
       confirm: true,
@@ -474,7 +462,7 @@
     });
 
     register(`${extensionId}:clear-history`, {
-      title: 'Clear History',
+      title: t('clear_all'),
       icon: 'icon:trash',
       shortcut: 'Control+Shift+X',
       confirm: true,
@@ -902,6 +890,7 @@
   let stopKey: (() => void) | undefined;
 
   onMount(() => {
+    void sdkEnvironment.getEnvironment().catch(() => {});
     void environment.getEnvironment().then((env) => {
       platform = env.platform as 'macos' | 'windows' | 'linux';
     });
@@ -1214,7 +1203,7 @@
         <div class="info-rows">
           {#if selected.sourceApp?.name}
             <div class="info-row">
-              <span class="info-label">Source</span>
+              <span class="info-label">{t('ui.source')}</span>
               <span class="info-value">
                 {#if selected.sourceApp.iconUrl}
                   <img class="source-icon" src={selected.sourceApp.iconUrl} alt="" />
@@ -1224,41 +1213,41 @@
             </div>
           {/if}
           <div class="info-row">
-            <span class="info-label">Type</span>
+            <span class="info-label">{t('ui.type')}</span>
             <span class="info-value">{formatTypeLabel(selected.type)}</span>
           </div>
           {#if dims}
             <div class="info-row">
-              <span class="info-label">Dimensions</span>
+              <span class="info-label">{t('ui.dimensions')}</span>
               <span class="info-value">{dims.width}×{dims.height}</span>
             </div>
           {/if}
           {#if sizeStr}
             <div class="info-row">
-              <span class="info-label">Size</span>
+              <span class="info-label">{t('ui.size')}</span>
               <span class="info-value">{sizeStr}</span>
             </div>
           {/if}
           {#if isTextLike && effectiveContent}
             <div class="info-row">
-              <span class="info-label">Characters</span>
+              <span class="info-label">{t('ui.characters')}</span>
               <span class="info-value">{effectiveContent.length}</span>
             </div>
             <div class="info-row">
-              <span class="info-label">Words</span>
+              <span class="info-label">{t('ui.words')}</span>
               <span class="info-value">
                 {effectiveContent.trim() ? effectiveContent.trim().split(/\s+/).length : 0}
               </span>
             </div>
           {/if}
           <div class="info-row">
-            <span class="info-label">Copied</span>
+            <span class="info-label">{t('ui.copied')}</span>
             <span class="info-value">{formatDate(selected.createdAt)}</span>
           </div>
         </div>
       </div>
     {:else}
-      <div class="empty-state">Select a clipboard item to preview</div>
+      <div class="empty-state">{t('select_item_hint')}</div>
     {/if}
   </div>
 
@@ -1276,12 +1265,12 @@
       <button type="button" class="context-menu-item" role="menuitem" onclick={handleContextOpen}>
         <asyar-icon name="icon:external-link" size="14"></asyar-icon>
         <span>
-          {previewContextMenu.isImage && platform === 'macos' ? 'Open in Preview' : 'Open'}
+          {previewContextMenu.isImage && platform === 'macos' ? t('ui.open_in_preview') : 'Open'}
         </span>
       </button>
       <button type="button" class="context-menu-item" role="menuitem" onclick={handleContextReveal}>
         <asyar-icon name="icon:folder" size="14"></asyar-icon>
-        <span>{platform === 'macos' ? 'Reveal in Finder' : 'Reveal File'}</span>
+        <span>{platform === 'macos' ? t('ui.reveal_title') : 'Reveal File'}</span>
       </button>
       {#if previewContextMenu.isImage}
         <button
@@ -1291,7 +1280,7 @@
           onclick={handleContextCopyText}
         >
           <asyar-icon name="icon:camera" size="14"></asyar-icon>
-          <span>Copy Text from Image</span>
+          <span>{t('ui.copy_text_from_image')}</span>
         </button>
       {/if}
     </div>

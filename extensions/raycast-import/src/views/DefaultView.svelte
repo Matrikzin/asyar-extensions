@@ -2,10 +2,12 @@
   import { onMount } from 'svelte';
   import {
     ActionContext,
+    environment,
     type IActionService,
     type ILogService,
   } from 'asyar-sdk/contracts';
   import { onKey, type ExtensionContext } from 'asyar-sdk/view';
+  import { t } from '../i18n';
   import { raycastImportState as state } from '../raycastImportState.svelte';
   import manifest from '../../manifest.json';
 
@@ -34,27 +36,27 @@
   const categories = $derived([
     {
       key: 'snippets' as const,
-      label: 'Snippets',
+      label: t('category_snippets'),
       count: state.bundle?.snippets.length ?? 0,
-      hint: 'Text expansions & keywords',
+      hint: t('category_snippets_hint'),
     },
     {
       key: 'portals' as const,
-      label: 'Portals',
+      label: t('category_portals'),
       count: state.bundle?.portals.length ?? 0,
-      hint: 'Quicklinks & web searches',
+      hint: t('category_portals_hint', { argument: '{argument}', query: '{query}' }),
     },
     {
       key: 'shortcuts' as const,
-      label: 'Shortcuts',
+      label: t('category_shortcuts'),
       count: state.bundle?.shortcuts.length ?? 0,
-      hint: 'Global hotkeys for apps and portals',
+      hint: t('category_shortcuts_hint'),
     },
     {
       key: 'aliases' as const,
-      label: 'Aliases',
+      label: t('category_aliases'),
       count: state.bundle?.aliases.length ?? 0,
-      hint: 'Short trigger keywords for apps and portals',
+      hint: t('category_aliases_hint'),
     },
   ]);
 
@@ -66,6 +68,7 @@
   );
 
   onMount(() => {
+    void environment.getEnvironment().catch(() => {});
     state.reset();
 
     const unsubKey = onKey((e) => {
@@ -103,16 +106,16 @@
     const primaryConfig =
       phase === 'pick'
         ? {
-            title: 'Select Raycast Export…',
-            label: 'Select Raycast Export…',
+            title: t('ui.choose_file'),
+            label: t('ui.choose_file'),
             icon: 'icon:folder',
             disabled: state.parsing,
             execute: () => pickFile(),
           }
         : phase === 'password'
           ? {
-              title: 'Unlock',
-              label: 'Unlock',
+              title: t('ui.unlock'),
+              label: t('ui.unlock'),
               icon: 'icon:unlock',
               disabled: !state.password || state.parsing,
               execute: () => state.submitPassword(),
@@ -127,8 +130,8 @@
               }
             : phase === 'error'
               ? {
-                  title: 'Back to Preview',
-                  label: 'Back to Preview',
+                  title: t('ui.back_preview'),
+                  label: t('ui.back_preview'),
                   icon: 'icon:arrow-left',
                   disabled: false,
                   execute: async () => {
@@ -137,8 +140,8 @@
                 }
               : phase === 'done' && summary
                 ? {
-                    title: 'Import Another File',
-                    label: 'Import Another File',
+                    title: t('ui.import_another'),
+                    label: t('ui.import_another'),
                     icon: 'icon:folder',
                     disabled: false,
                     execute: async () => {
@@ -164,7 +167,7 @@
 
     if (phase === 'password' || (phase === 'preview' && bundle) || phase === 'error') {
       const isErrorPhase = phase === 'error';
-      const label = isErrorPhase ? 'Start Over' : 'Back';
+      const label = isErrorPhase ? t('ui.start_over') : 'Back';
       actions.registerAction({
         id: startOverId,
         title: label,
@@ -195,9 +198,9 @@
         <div class="empty-icon">
           <asyar-icon name="icon:download" size="28"></asyar-icon>
         </div>
-        <h2 class="empty-title">Import from Raycast</h2>
+        <h2 class="empty-title">{t('import_title')}</h2>
         <p class="empty-desc">
-          Choose a Raycast export file (.rayconfig) or JSON export for snippets and quicklinks.
+          {t('import_description')}
         </p>
         <button
           type="button"
@@ -205,7 +208,7 @@
           onclick={pickFile}
           disabled={state.parsing}
         >
-          Select Raycast Export…
+          {t('ui.choose_file')}
         </button>
         {#if state.parseError}
           <p class="text-caption password-error">{state.parseError}</p>
@@ -219,7 +222,7 @@
           void state.submitPassword();
         }}
       >
-        <p class="text-title">Password-protected export</p>
+        <p class="text-title">{t('ui.protected')}</p>
         <p class="text-caption">
           Enter the password you set in Raycast when exporting
           {#if state.filePath}“{fileName(state.filePath)}”{/if}.
@@ -227,11 +230,11 @@
         <input
           class="text-input"
           type="password"
-          placeholder="Export password"
+          placeholder={t('ui.password_placeholder')}
           bind:value={state.password}
         />
         {#if state.passwordError}
-          <p class="text-caption password-error">Incorrect password. Try again.</p>
+          <p class="text-caption password-error">{t('ui.wrong_password')}</p>
         {/if}
       </form>
     {:else if state.phase === 'preview' && state.bundle}
@@ -272,11 +275,11 @@
     {:else if state.phase === 'importing'}
       <div class="loading-state">
         <div class="spinner" aria-hidden="true"></div>
-        <p class="text-caption">Importing…</p>
+        <p class="text-caption">{t('ui.importing')}</p>
       </div>
     {:else if state.phase === 'error'}
       <div class="import-step">
-        <p class="text-title">Import failed</p>
+        <p class="text-title">{t('ui.failed')}</p>
         <p class="text-caption password-error">{state.errorMessage}</p>
       </div>
     {:else if state.phase === 'done' && state.summary}
@@ -284,8 +287,8 @@
         <div class="empty-icon">
           <asyar-icon name="icon:download" size="28"></asyar-icon>
         </div>
-        <h2 class="empty-title">Import complete</h2>
-        <p class="empty-desc">Your Raycast items are ready in Asyar.</p>
+        <h2 class="empty-title">{t('import_complete')}</h2>
+        <p class="empty-desc">{t('import_complete_description')}</p>
         <div class="summary-rows">
           <span class="text-body"
             >Snippets: {state.summary.snippets.added} added, {state.summary.snippets.skipped} skipped</span
@@ -301,7 +304,7 @@
           >
         </div>
         <button type="button" class="btn-primary" onclick={() => state.reset()}>
-          Import Another File
+          {t('ui.import_another')}
         </button>
       </div>
     {/if}

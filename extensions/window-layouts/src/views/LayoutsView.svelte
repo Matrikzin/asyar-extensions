@@ -2,6 +2,7 @@
   import { onDestroy, onMount } from 'svelte';
   import {
     ActionContext,
+    environment,
     type IActionService,
     type IApplicationService,
     type IFeedbackService,
@@ -11,6 +12,7 @@
   } from 'asyar-sdk/contracts';
   import type { ExtensionContext } from 'asyar-sdk/view';
   import manifest from '../../manifest.json';
+  import { t } from '../i18n';
   import {
     boundsToPct,
     createSlotsFromTemplate,
@@ -110,6 +112,7 @@
   );
 
   onMount(async () => {
+    void environment.getEnvironment().catch(() => {});
     const [saved, mons, apps, openWins] = await Promise.all([
       loadLayouts(storage),
       windowService.getMonitors().catch(() => [{ x: 0, y: 0, width: 1920, height: 1080 }]),
@@ -344,7 +347,7 @@
       if (current) {
         actions.registerAction({
           id: 'window-layouts:apply',
-          title: `Apply "${current.name}"`,
+          title: t('ui.apply_title', { name: current.name }),
           icon: 'icon:play',
           shortcut: 'Enter',
           primary: true,
@@ -372,7 +375,7 @@
         });
         actions.registerAction({
           id: 'window-layouts:delete',
-          title: `Delete "${current.name}"`,
+          title: t('ui.delete_title', { name: current.name }),
           icon: 'icon:trash',
           shortcut: 'Control+X',
           confirm: true,

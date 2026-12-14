@@ -1,0 +1,39 @@
+{
+  "title": "筆記",
+  "no_notes": "暫無筆記",
+  "select_note": "選擇一條筆記",
+  "no_notes_description": "寫下你的第一條筆記 —— 邊寫邊自動儲存。",
+  "select_note_description": "從列表中選擇一條筆記來閱讀或編輯。",
+  "no_other_notes": "暫無其他筆記",
+  "link_to_note": "連結到筆記",
+  "act": {
+    "new": "新增筆記",
+    "new_desc": "建立新筆記",
+    "pin": "釘選/取消釘選筆記",
+    "pin_note": "釘選筆記",
+    "unpin_note": "取消釘選筆記",
+    "pin_desc": "釘選或取消釘選所選筆記，使其保持在頂端",
+    "duplicate": "複製筆記",
+    "duplicate_desc": "建立所選筆記的副本",
+    "copy_md": "複製為 Markdown",
+    "copy_md_desc": "將所選筆記以 Markdown 格式複製到剪貼簿",
+    "stick": "釘選到桌面",
+    "stick_desc": "將此筆記作為浮動視窗釘選在桌面上",
+    "export_md": "匯出為 Markdown…",
+    "export_md_desc": "將所選筆記儲存為 .md 檔案並顯示",
+    "delete": "刪除筆記",
+    "delete_desc": "刪除所選筆記"
+  },
+  "ui": {
+    "all": "所有筆記",
+    "untitled": "未命名筆記",
+    "body_placeholder": "開始書寫…按 ⌘Enter 可跳轉游標處的 [[連結]]。",
+    "linked_mentions": "連結提及",
+    "create_first": "建立你的第一則筆記",
+    "words": "字數",
+    "characters": "字元",
+    "modified": "修改時間",
+    "mentions": "提及"
+  },
+  "category": "筆記"
+}

@@ -1,0 +1,22 @@
+{
+  "no_usage": "No usage yet",
+  "no_usage_description": "Run some commands and your stats will appear here.",
+  "act": {
+    "send": "Send usage now",
+    "send_desc": "Send today's anonymous usage snapshot to Asyar now",
+    "failed": "Failed to send usage. Please try again."
+  },
+  "sent": "Usage sent ({count} {unit})",
+  "event_one": "event",
+  "event_other": "events",
+  "ui": {
+    "title": "Usage Stats",
+    "most_used": "Most used"
+  },
+  "send_confirm": {
+    "title": "Send usage data?",
+    "message": "Usage sharing is turned off. This will send today's anonymous usage snapshot to Asyar once.",
+    "confirm": "Send"
+  },
+  "category": "Usage Stats"
+}

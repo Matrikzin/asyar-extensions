@@ -2,11 +2,13 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import {
     ActionContext,
+    environment,
     type IActionService,
     type IClipboardService,
     type IFeedbackService,
   } from 'asyar-sdk/contracts';
   import { onKey, onSearch, type ExtensionContext } from 'asyar-sdk/view';
+  import { t } from '../i18n';
   import { snippetStore } from '../snippetStore.svelte';
   import { snippetViewState } from '../snippetViewState.svelte';
   import SnippetFormView from './SnippetFormView.svelte';
@@ -81,13 +83,13 @@
     if (!hasSelection) {
       actions.registerAction({
         id: `${extensionId}:create-empty`,
-        title: 'Add First Snippet',
-        label: 'Add First Snippet',
+        title: t('ui.add_first'),
+        label: t('ui.add_first'),
         icon: 'icon:plus',
         shortcut: 'Enter',
         primary: true,
-        description: 'Create your first text expansion snippet',
-        category: 'Snippets',
+        description: t('act.add_desc'),
+        category: t('category'),
         extensionId,
         context: ActionContext.EXTENSION_VIEW,
         execute: () => {
@@ -97,12 +99,12 @@
     }
     actions.registerAction({
       id: `${extensionId}:add`,
-      title: 'Add Snippet',
-      label: 'Add Snippet',
+      title: t('act.add'),
+      label: t('act.add'),
       icon: 'icon:plus',
       shortcut: 'Mod+N',
-      description: 'Create a new text expansion snippet',
-      category: 'Snippets',
+      description: t('act.add_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: () => {
@@ -127,13 +129,13 @@
 
     actions.registerAction({
       id: `${extensionId}:paste`,
-      title: 'Paste Snippet',
-      label: 'Paste Snippet',
+      title: t('act.paste'),
+      label: t('act.paste'),
       icon: 'icon:keyboard',
       shortcut: 'Enter',
       primary: true,
-      description: 'Paste this snippet into the active app',
-      category: 'Snippets',
+      description: t('act.paste_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -144,12 +146,12 @@
 
     actions.registerAction({
       id: `${extensionId}:edit`,
-      title: 'Edit Snippet',
-      label: 'Edit Snippet',
+      title: t('act.edit'),
+      label: t('act.edit'),
       icon: 'icon:pencil',
       shortcut: 'Mod+E',
-      description: 'Edit this snippet',
-      category: 'Snippets',
+      description: t('act.edit_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: () => {
@@ -160,12 +162,12 @@
 
     actions.registerAction({
       id: `${extensionId}:delete`,
-      title: 'Delete Snippet',
-      label: 'Delete Snippet',
+      title: t('act.delete'),
+      label: t('act.delete'),
       icon: 'icon:trash',
       shortcut: 'Control+X',
-      description: 'Delete this snippet permanently',
-      category: 'Snippets',
+      description: t('act.delete_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       confirm: true,
@@ -181,12 +183,12 @@
 
     actions.registerAction({
       id: `${extensionId}:copy-expansion`,
-      title: 'Copy Expansion',
-      label: 'Copy Expansion',
+      title: t('act.copy'),
+      label: t('act.copy'),
       icon: 'icon:copy',
       shortcut: 'Mod+Shift+C',
-      description: 'Copy snippet expansion text to clipboard',
-      category: 'Snippets',
+      description: t('act.copy_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -200,12 +202,12 @@
 
     actions.registerAction({
       id: `${extensionId}:duplicate`,
-      title: 'Duplicate Snippet',
-      label: 'Duplicate Snippet',
+      title: t('act.duplicate'),
+      label: t('act.duplicate'),
       icon: 'icon:layers',
       shortcut: 'Mod+D',
-      description: 'Create a duplicate copy of this snippet',
-      category: 'Snippets',
+      description: t('act.duplicate_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -234,12 +236,12 @@
 
     actions.registerAction({
       id: s.pinned ? `${extensionId}:unpin` : `${extensionId}:pin`,
-      title: s.pinned ? 'Unpin Snippet' : 'Pin Snippet',
-      label: s.pinned ? 'Unpin Snippet' : 'Pin Snippet',
+      title: s.pinned ? t('act.unpin_snippet') : t('act.pin_snippet'),
+      label: s.pinned ? t('act.unpin_snippet') : t('act.pin_snippet'),
       icon: 'icon:pin',
       shortcut: 'Mod+.',
-      description: 'Toggle pin status for this snippet',
-      category: 'Snippets',
+      description: t('act.pin_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -253,8 +255,8 @@
       title: s.isPrivate ? 'Make Synced' : 'Make Private',
       label: s.isPrivate ? 'Make Synced' : 'Make Private',
       icon: 'icon:lock',
-      description: 'Toggle whether this snippet is excluded from cloud sync',
-      category: 'Snippets',
+      description: t('act.private_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       execute: async () => {
@@ -265,12 +267,12 @@
 
     actions.registerAction({
       id: `${extensionId}:clear-all`,
-      title: 'Clear All Snippets',
-      label: 'Clear All Snippets',
+      title: t('act.clear_all'),
+      label: t('act.clear_all'),
       icon: 'icon:trash',
       shortcut: 'Control+Shift+X',
-      description: 'Delete every snippet',
-      category: 'Snippets',
+      description: t('act.clear_all_desc'),
+      category: t('category'),
       extensionId,
       context: ActionContext.EXTENSION_VIEW,
       confirm: true,
@@ -358,6 +360,7 @@
   let unsubKey: (() => void) | null = null;
 
   onMount(async () => {
+    void environment.getEnvironment().catch(() => {});
     unsubSearch = onSearch((query) => {
       void snippetViewState.setSearch(query);
     });
@@ -421,18 +424,18 @@
         class="list-pane custom-scrollbar"
         style:width="{leftWidth}px"
         role="listbox"
-        aria-label="Snippets"
+        aria-label={t('title')}
         bind:this={listEl}
       >
         {#if filteredSnippets.length === 0}
-          <div class="list-empty">No snippets</div>
+          <div class="list-empty">{t('no_snippets')}</div>
         {:else}
           {#each filteredSnippets as snippet, index (snippet.id)}
             {#if index === 0 && snippetViewState.pinnedCount > 0}
               <div class="list-section">Pinned</div>
             {/if}
             {#if index === snippetViewState.pinnedCount && snippetViewState.pinnedCount > 0}
-              <div class="list-section">All Snippets</div>
+              <div class="list-section">{t('ui.all')}</div>
             {/if}
             <button
               type="button"
@@ -511,24 +514,24 @@
             <div class="metadata-grid">
               {#if selectedSnippet.keyword}
                 <div class="meta-row">
-                  <span class="meta-label">Keyword</span>
+                  <span class="meta-label">{t('ui.keyword')}</span>
                   <span class="meta-value meta-mono">{selectedSnippet.keyword}</span>
                 </div>
               {/if}
               {#if !selectedSnippet.redactedKinds?.length}
                 <div class="meta-row">
-                  <span class="meta-label">Length</span>
+                  <span class="meta-label">{t('ui.length')}</span>
                   <span class="meta-value">{selectedSnippet.expansion.length} chars</span>
                 </div>
               {/if}
               <div class="meta-row">
-                <span class="meta-label">Visibility</span>
+                <span class="meta-label">{t('ui.visibility')}</span>
                 <span class="meta-value">
-                  {selectedSnippet.isPrivate ? 'Private (not synced)' : 'Synced'}
+                  {selectedSnippet.isPrivate ? t('ui.visibility_private') : t('ui.visibility_synced')}
                 </span>
               </div>
               <div class="meta-row">
-                <span class="meta-label">Created</span>
+                <span class="meta-label">{t('ui.created')}</span>
                 <span class="meta-value">{dateFormat.format(selectedSnippet.createdAt)}</span>
               </div>
             </div>
@@ -544,16 +547,16 @@
               />
             </svg>
             <p class="empty-title">
-              {filteredSnippets.length === 0 ? 'No snippets yet' : 'Select a snippet'}
+              {filteredSnippets.length === 0 ? t('no_snippets') : t('select_snippet')}
             </p>
             <p class="empty-description">
               {filteredSnippets.length === 0
-                ? 'Create a snippet to expand keywords automatically in any app.'
-                : 'Choose a snippet from the list to inspect its expansion.'}
+                ? t('no_snippets_description')
+                : t('select_snippet_description')}
             </p>
             {#if filteredSnippets.length === 0}
               <button type="button" class="btn-primary" onclick={() => snippetViewState.startCreate()}>
-                Add First Snippet
+                {t('ui.add_first')}
               </button>
             {/if}
           </div>

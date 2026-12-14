@@ -1,0 +1,39 @@
+{
+  "title": "Notes",
+  "no_notes": "Aucune note pour l'instant",
+  "select_note": "Sélectionnez une note",
+  "no_notes_description": "Écrivez votre première note : elle s'enregistre pendant la saisie.",
+  "select_note_description": "Choisissez une note dans la liste pour la lire ou la modifier.",
+  "no_other_notes": "Aucune autre note pour l'instant",
+  "link_to_note": "Lier à une note",
+  "act": {
+    "new": "Nouvelle note",
+    "new_desc": "Créer une nouvelle note",
+    "pin": "Épingler / désépingler la note",
+    "pin_note": "Épingler la note",
+    "unpin_note": "Désépingler la note",
+    "pin_desc": "Épingler ou désépingler la note sélectionnée pour la garder en haut",
+    "duplicate": "Dupliquer la note",
+    "duplicate_desc": "Créer une copie de la note sélectionnée",
+    "copy_md": "Copier en Markdown",
+    "copy_md_desc": "Copier la note sélectionnée dans le presse-papiers au format Markdown",
+    "stick": "Coller sur le bureau",
+    "stick_desc": "Épingler cette note sur votre bureau dans une fenêtre flottante",
+    "export_md": "Exporter en Markdown…",
+    "export_md_desc": "Enregistrer la note sélectionnée en fichier .md et l'afficher",
+    "delete": "Supprimer la note",
+    "delete_desc": "Supprimer la note sélectionnée"
+  },
+  "ui": {
+    "all": "Toutes les notes",
+    "untitled": "Note sans titre",
+    "body_placeholder": "Commencez à écrire… ⌘Entrée suit un [[lien]] sous le curseur.",
+    "linked_mentions": "Mentions liées",
+    "create_first": "Créez votre première note",
+    "words": "Mots",
+    "characters": "Caractères",
+    "modified": "Modifiée le",
+    "mentions": "Mentions"
+  },
+  "category": "Notes"
+}

@@ -1,12 +1,14 @@
 <script lang="ts">
-  import { untrack } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import {
     ActionContext,
+    environment,
     type ExtensionContext,
     type ExtensionType,
     type IActionService,
     type IFeedbackService,
   } from 'asyar-sdk/contracts';
+  import { t } from '../i18n';
   import { getExtBuilderService } from '../extBuilderState';
 
   interface Props {
@@ -23,26 +25,26 @@
     {
       value: 'view',
       icon: 'image',
-      label: 'Custom View',
-      description: 'Interactive UI component rendered inside Asyar',
+      label: t('type_view'),
+      description: t('type_view_desc'),
     },
     {
       value: 'result',
       icon: 'filter',
-      label: 'Searchable Results',
-      description: 'Return search items with a detail view',
+      label: t('type_result'),
+      description: t('type_result_desc'),
     },
     {
       value: 'logic',
       icon: 'snippets',
-      label: 'Background Command',
-      description: 'Headless worker command or background script',
+      label: t('type_logic'),
+      description: t('type_logic_desc'),
     },
     {
       value: 'theme',
       icon: 'layers',
-      label: 'Theme',
-      description: 'Custom color palette and visual theme',
+      label: t('type_theme'),
+      description: t('type_theme_desc'),
     },
   ];
 
@@ -59,19 +61,23 @@
 
   let idError = $derived(
     extId && !/^[a-z][a-z0-9\-]*(\.[a-z][a-z0-9\-]*)+$/.test(extId)
-      ? 'Use reverse dot notation (e.g. com.author.my-extension)'
+      ? t('error_dot_notation')
       : '',
   );
   let nameError = $derived(
     extName && (extName.length < 2 || extName.length > 50)
-      ? 'Name must be between 2 and 50 characters'
+      ? t('error_name_length')
       : '',
   );
   let descError = $derived(
     extDesc && (extDesc.length < 10 || extDesc.length > 200)
-      ? 'Description must be between 10 and 200 characters'
+      ? t('error_desc_length')
       : '',
   );
+
+  onMount(() => {
+    void environment.getEnvironment().catch(() => {});
+  });
 
   let isValidForm = $derived(
     Boolean(
@@ -187,7 +193,7 @@
 
   $effect(() => {
     const disabled = !isValidForm || isGenerating;
-    const label = isGenerating ? 'Creating Extension...' : 'Create Extension';
+    const label = isGenerating ? t('creating_button') : t('create_button');
     const createId = `${extensionId}:create`;
     untrack(() => {
       actions.registerAction({
@@ -197,7 +203,7 @@
         icon: '✨',
         shortcut: 'Mod+Enter',
         primary: true,
-        category: 'Developer Tools',
+        category: t('category'),
         extensionId,
         context: ActionContext.EXTENSION_VIEW,
         disabled,
@@ -213,13 +219,13 @@
 <div class="view-container">
   <div class="form-body custom-scrollbar">
     <div class="header">
-      <h1 class="text-page-title">Create Extension</h1>
-      <p class="text-subtitle">Scaffold a new Asyar extension ready for local development</p>
+      <h1 class="text-page-title">{t('title')}</h1>
+      <p class="text-subtitle">{t('subtitle')}</p>
     </div>
 
     <div class="fields">
       <div class="form-field">
-        <span class="field-label">Extension Type</span>
+        <span class="field-label">{t('extension_type')}</span>
         <div class="type-grid">
           {#each typeOptions as opt}
             <label class="type-card" class:selected={extType === opt.value}>
@@ -246,11 +252,11 @@
       </div>
 
       <label class="form-field">
-        <span class="field-label">Extension Name</span>
+        <span class="field-label">{t('extension_name')}</span>
         <input
           type="text"
           bind:value={extName}
-          placeholder="My Awesome Extension"
+          placeholder={t('placeholder_name')}
           autocomplete="off"
           onfocus={handleFocus}
           onblur={handleBlur}
@@ -262,11 +268,11 @@
       </label>
 
       <label class="form-field">
-        <span class="field-label">Extension ID</span>
+        <span class="field-label">{t('extension_id')}</span>
         <input
           type="text"
           bind:value={extId}
-          placeholder="com.author.my-extension"
+          placeholder={t('ui.bundle_id_placeholder')}
           autocomplete="off"
           onfocus={handleFocus}
           onblur={handleBlur}
@@ -275,16 +281,16 @@
         {#if idError}
           <span class="field-error">{idError}</span>
         {:else}
-          <span class="field-hint">Unique reverse-domain identifier</span>
+          <span class="field-hint">{t('hint_id')}</span>
         {/if}
       </label>
 
       <label class="form-field">
-        <span class="field-label">Description</span>
+        <span class="field-label">{t('description')}</span>
         <input
           type="text"
           bind:value={extDesc}
-          placeholder="What does this extension do?"
+          placeholder={t('placeholder_desc')}
           autocomplete="off"
           onfocus={handleFocus}
           onblur={handleBlur}
@@ -293,18 +299,18 @@
         {#if descError}
           <span class="field-error">{descError}</span>
         {:else}
-          <span class="field-hint">Optional short summary (at least 10 characters if provided)</span>
+          <span class="field-hint">{t('hint_desc')}</span>
         {/if}
       </label>
 
       <label class="form-field">
-        <span class="field-label">Save Location</span>
+        <span class="field-label">{t('save_location')}</span>
         <div class="location-row">
           <input
             type="text"
             value={finalSaveLocation || saveLocation}
             readonly
-            placeholder="Select a destination folder..."
+            placeholder={t('select_folder')}
             onclick={handleBrowse}
             onkeydown={(e) => {
               if (e.key === ' ' || e.key === 'Enter') {
