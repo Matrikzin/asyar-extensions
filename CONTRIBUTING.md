@@ -59,3 +59,15 @@ _(Remember to remove any generated `.asyar` file or keep it untracked before com
 
 - CI automatically runs `format:check`, `typecheck`, `test:run`, and `build` on every Pull Request for changed extensions.
 - Maintainers review PRs for manifest correctness, permissions, and code quality before merging to `main`.
+
+## Localization & Translations
+
+Extensions that support multiple languages store their translation catalogs under `extensions/<name>/src/locales/<lang>.json` and register them in `extensions/<name>/src/i18n.ts` via `createTranslator` from `asyar-sdk/i18n`.
+
+When adding a new language to Asyar (or updating translations for the default bundled extensions — `clipboard-history`, `create-extension`, `notes`, `portals`, `raycast-import`, `scripts`, `snippets`, `url-opener`, `usage-stats`, and `window-layouts`):
+
+1. Copy `extensions/<name>/src/locales/en.json` to `extensions/<name>/src/locales/<lang>.json` (keeping the exact key structure and `{placeholder}` names) and translate all leaf strings.
+2. Import and register the new catalog in `extensions/<name>/src/i18n.ts`.
+3. Run `pnpm format`, `pnpm test:run`, and `pnpm typecheck` from the repo root before opening your PR.
+
+Host launcher and native Rust strings live in the main [`asyar`](https://github.com/Xoshbin/asyar) repository — see [How to Add and Maintain Translations](https://github.com/Xoshbin/asyar/blob/main/docs/how-to/add-translations.md) for the host-side steps.
