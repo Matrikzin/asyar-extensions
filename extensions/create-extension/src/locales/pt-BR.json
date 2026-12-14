@@ -104,7 +104,12 @@
     "no": "Não",
     "send_answer": "Enviar resposta",
     "list_failed": "Não foi possível listar as extensões criadas: {error}",
-    "search_failed": "Não foi possível pesquisar as extensões criadas: {error}"
+    "search_failed": "Não foi possível pesquisar as extensões criadas: {error}",
+    "copy": "Copiar"
   },
-  "category": "AI Builder"
+  "category": "AI Builder",
+  "action_edit_prompt": "Editar Prompt",
+  "action_edit_prompt_desc": "Restaura seu prompt para editar e tentar novamente",
+  "action_copy_error": "Copiar Erro e Log",
+  "action_copy_error_desc": "Copia a mensagem de erro e o log de construção para a área de transferência"
 }

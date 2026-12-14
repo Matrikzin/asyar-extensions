@@ -22,6 +22,33 @@
   const actions = untrack(() => context.getService<IActionService>('actions'));
   const feedback = untrack(() => context.getService<IFeedbackService>('feedback'));
 
+  function formatFailureText(failure: { step: string; error: string; log?: string }): string {
+    const summary = `${failure.step}: ${failure.error}`;
+    return failure.log && failure.log !== failure.error ? `${summary}\n\n${failure.log}` : summary;
+  }
+
+  async function copyFailureText(text: string): Promise<void> {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+    } catch {
+      // Fall back to execCommand below
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+    } finally {
+      ta.remove();
+    }
+  }
+
   let prompt = $state('');
   let answer = $state('');
   let startError = $state<string | null>(null);
@@ -222,15 +249,46 @@
 
     if (status === 'failed' && job?.failure) {
       const failedPrompt = job.prompt;
+      const failureText = formatFailureText(job.failure);
+      const editPromptId = `${extensionId}:edit-prompt`;
+      const copyErrorId = `${extensionId}:copy-error`;
       const retryId = `${extensionId}:retry`;
       const startOverId = `${extensionId}:start-over`;
       untrack(() => {
+        actions.registerAction({
+          id: editPromptId,
+          title: t('action_edit_prompt'),
+          label: t('action_edit_prompt'),
+          description: t('action_edit_prompt_desc'),
+          icon: 'icon:pencil',
+          primary: true,
+          category: t('category'),
+          extensionId,
+          context: ActionContext.EXTENSION_VIEW,
+          execute: async () => {
+            prompt = failedPrompt;
+            await extBuilder.resetBuild();
+          },
+        });
+        actions.registerAction({
+          id: copyErrorId,
+          title: t('action_copy_error'),
+          label: t('action_copy_error'),
+          description: t('action_copy_error_desc'),
+          icon: 'icon:copy',
+          shortcut: 'Mod+Shift+C',
+          category: t('category'),
+          extensionId,
+          context: ActionContext.EXTENSION_VIEW,
+          execute: async () => {
+            await copyFailureText(failureText);
+          },
+        });
         actions.registerAction({
           id: retryId,
           title: t('action_retry_build'),
           label: t('action_retry_build'),
           icon: 'icon:refresh',
-          primary: true,
           category: t('category'),
           extensionId,
           context: ActionContext.EXTENSION_VIEW,
@@ -253,6 +311,8 @@
         });
       });
       return () => {
+        actions.unregisterAction(editPromptId);
+        actions.unregisterAction(copyErrorId);
         actions.unregisterAction(retryId);
         actions.unregisterAction(startOverId);
       };
@@ -463,17 +523,23 @@
         {t('view.ready_pre')} <kbd class="kbd">⌘K</kbd> {t('view.ready_post')}
       </p>
     {:else if job.status === 'failed' && job.failure}
+      {@const failureText = formatFailureText(job.failure)}
       <div class="header">
         <h1 class="text-page-title">{t('view.failed')}</h1>
-        <p class="text-subtitle">
+        <p class="text-subtitle selectable-text">
           <span class="text-mono">{job.failure.step}</span>: {job.failure.error}
         </p>
       </div>
 
       {#if job.failure.log}
         <div class="log-section">
-          <span class="section-header">{t('view.build_log')}</span>
-          <pre class="build-log custom-scrollbar">{job.failure.log}</pre>
+          <div class="log-header">
+            <span class="section-header">{t('view.build_log')}</span>
+            <button type="button" class="btn btn-sm" onclick={() => void copyFailureText(failureText)}>
+              {t('view.copy')}
+            </button>
+          </div>
+          <pre class="build-log custom-scrollbar selectable-text">{job.failure.log}</pre>
         </div>
       {/if}
 
@@ -705,10 +771,28 @@
     background: var(--separator);
   }
 
+  .selectable-text {
+    -webkit-user-select: text;
+    user-select: text;
+    cursor: text;
+  }
+
   .log-section {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
+  }
+
+  .log-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .btn-sm {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--font-size-xs);
   }
 
   .section-header {

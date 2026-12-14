@@ -104,7 +104,12 @@
     "no": "否",
     "send_answer": "傳送回答",
     "list_failed": "無法列出已建立的擴充功能：{error}",
-    "search_failed": "無法搜尋已建立的擴充功能：{error}"
+    "search_failed": "無法搜尋已建立的擴充功能：{error}",
+    "copy": "複製"
   },
-  "category": "AI 建置器"
+  "category": "AI 建置器",
+  "action_edit_prompt": "編輯提示詞",
+  "action_edit_prompt_desc": "還原先前的提示詞以便修改後重試",
+  "action_copy_error": "複製錯誤與日誌",
+  "action_copy_error_desc": "將失敗訊息與建置日誌複製到剪貼簿"
 }

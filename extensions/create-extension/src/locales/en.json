@@ -104,7 +104,12 @@
     "no": "No",
     "send_answer": "Send answer",
     "list_failed": "Could not list created extensions: {error}",
-    "search_failed": "Could not search created extensions: {error}"
+    "search_failed": "Could not search created extensions: {error}",
+    "copy": "Copy"
   },
-  "category": "AI Builder"
+  "category": "AI Builder",
+  "action_edit_prompt": "Edit Prompt",
+  "action_edit_prompt_desc": "Restore your prompt to edit and try again",
+  "action_copy_error": "Copy Error & Log",
+  "action_copy_error_desc": "Copy the failure message and build log to the clipboard"
 }

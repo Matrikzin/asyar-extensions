@@ -104,7 +104,12 @@
     "no": "否",
     "send_answer": "发送回答",
     "list_failed": "无法列出已创建的扩展：{error}",
-    "search_failed": "无法搜索已创建的扩展：{error}"
+    "search_failed": "无法搜索已创建的扩展：{error}",
+    "copy": "复制"
   },
-  "category": "AI 构建器"
+  "category": "AI 构建器",
+  "action_edit_prompt": "编辑提示词",
+  "action_edit_prompt_desc": "恢复之前的提示词以便修改后重试",
+  "action_copy_error": "复制错误和日志",
+  "action_copy_error_desc": "将失败信息和构建日志复制到剪贴板"
 }

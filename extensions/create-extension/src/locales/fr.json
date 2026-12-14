@@ -104,7 +104,12 @@
     "no": "Non",
     "send_answer": "Envoyer la réponse",
     "list_failed": "Impossible de lister les extensions créées : {error}",
-    "search_failed": "Impossible de rechercher dans les extensions créées : {error}"
+    "search_failed": "Impossible de rechercher dans les extensions créées : {error}",
+    "copy": "Copier"
   },
-  "category": "Créateur IA"
+  "category": "Créateur IA",
+  "action_edit_prompt": "Modifier le prompt",
+  "action_edit_prompt_desc": "Restaurer votre prompt pour le modifier et réessayer",
+  "action_copy_error": "Copier l'erreur et le journal",
+  "action_copy_error_desc": "Copier le message d'erreur et le journal de création dans le presse-papiers"
 }
