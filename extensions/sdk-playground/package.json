@@ -1,6 +1,6 @@
 {
   "name": "org.asyar.sdk-playground",
-  "version": "1.10.1",
+  "version": "1.10.2",
   "description": "Developer playground for testing Asyar SDK services in a Tier 2 extension",
   "type": "module",
   "scripts": {
@@ -17,7 +17,7 @@
     "svelte": "^5.0.0"
   },
   "devDependencies": {
-    "asyar-sdk": "^4.23.0",
+    "asyar-sdk": "^4.25.0",
     "@sveltejs/vite-plugin-svelte": "^5.0.0",
     "@types/rollup-plugin-css-only": "^3.1.2",
     "typescript": "^5.0.0",
