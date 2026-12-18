@@ -1,7 +1,7 @@
 {
   "id": "org.asyar.clipboard-history",
   "name": "Clipboard History",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Manage and access your clipboard history",
   "author": "Asyar",
   "category": "productivity",

@@ -1,7 +1,7 @@
 {
   "id": "org.asyar.scripts",
   "name": "Scripts",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Run and manage scripts from watched directories",
   "author": "Asyar",
   "category": "developer-tools",

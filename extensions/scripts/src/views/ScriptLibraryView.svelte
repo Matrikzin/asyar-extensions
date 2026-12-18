@@ -575,6 +575,7 @@
   .list-pane {
     flex-shrink: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--space-3);
     display: flex;
     flex-direction: column;
@@ -679,6 +680,7 @@
   .detail-content {
     flex: 1;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--space-6);
     display: flex;
     flex-direction: column;

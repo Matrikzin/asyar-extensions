@@ -1288,6 +1288,13 @@
 </div>
 
 <style>
+  :global(html, body) {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
   .clipboard-shell {
     display: grid;
     grid-template-columns: 38% 1fr;
@@ -1302,6 +1309,7 @@
   .list-pane {
     border-right: 1px solid var(--separator);
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--space-2) var(--space-3);
     display: flex;
     flex-direction: column;
@@ -1386,6 +1394,7 @@
   .detail-body {
     flex: 1;
     overflow: auto;
+    overscroll-behavior: contain;
     padding: var(--space-6);
   }
 

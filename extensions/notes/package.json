@@ -1,6 +1,6 @@
 {
   "name": "org.asyar.notes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Write and organize Markdown notes without leaving your keyboard",
   "type": "module",
   "scripts": {

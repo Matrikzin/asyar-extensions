@@ -324,6 +324,7 @@
   .form-view-body {
     flex: 1;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--space-6) var(--space-7);
     display: flex;
     flex-direction: column;
@@ -433,7 +434,7 @@
     justify-content: space-between;
     gap: var(--space-4);
     padding: var(--space-3) 0;
-    border-top: 1px solid var(--separator, var(--border-color));
+    border-top: 1px solid var(--separator);
   }
 
   .toggle-info {
@@ -491,13 +492,13 @@
   }
 
   .toggle-switch input:checked + .toggle-slider {
-    background: var(--accent-primary);
-    border-color: var(--accent-primary);
+    background: var(--accent-primary-fill);
+    border-color: var(--accent-primary-fill);
   }
 
   .toggle-switch input:checked + .toggle-slider::before {
     transform: translateX(16px);
-    background: #fff;
+    background: var(--text-on-accent);
   }
 
   .form-error {

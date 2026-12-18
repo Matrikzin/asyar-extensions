@@ -1,6 +1,6 @@
 {
   "name": "org.asyar.snippets",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Text expansion — type a keyword, get the full text",
   "type": "module",
   "scripts": {

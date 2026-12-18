@@ -1,6 +1,6 @@
 {
   "name": "org.asyar.portals",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Save URLs, paths, and deeplinks as named, searchable shortcuts",
   "type": "module",
   "scripts": {

@@ -598,6 +598,7 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
+    overscroll-behavior: none;
     background: transparent;
     color: var(--text-primary);
     font-family: var(--font-ui);
@@ -618,6 +619,7 @@
   .split-left {
     flex-shrink: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--space-2) 0;
   }
 
@@ -729,6 +731,7 @@
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--space-7) var(--space-8) var(--space-6);
     display: flex;
     flex-direction: column;

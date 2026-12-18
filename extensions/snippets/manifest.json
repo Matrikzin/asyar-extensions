@@ -1,7 +1,7 @@
 {
   "id": "org.asyar.snippets",
   "name": "Snippets",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Text expansion — type a keyword, get the full text",
   "author": "Asyar",
   "category": "productivity",

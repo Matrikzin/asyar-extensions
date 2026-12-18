@@ -32,10 +32,6 @@
   let isFormMode = $derived(snippetViewState.mode !== 'browse');
 
   let listEl: HTMLDivElement | undefined = $state();
-  let leftWidth = $state(260);
-  let isResizing = $state(false);
-  const MIN_LEFT_WIDTH = 200;
-  const MAX_LEFT_WIDTH = 500;
 
   $effect(() => {
     const idx = selectedIndex;
@@ -303,27 +299,6 @@
     });
   });
 
-  function startResize(e: MouseEvent) {
-    e.preventDefault();
-    isResizing = true;
-    const startX = e.clientX;
-    const startWidth = leftWidth;
-
-    function onMove(ev: MouseEvent) {
-      const next = Math.max(MIN_LEFT_WIDTH, Math.min(MAX_LEFT_WIDTH, startWidth + (ev.clientX - startX)));
-      leftWidth = next;
-    }
-
-    function onUp() {
-      isResizing = false;
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseup', onUp);
-    }
-
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', onUp);
-  }
-
   async function recheckPermission() {
     const status = await snippetStore.getStatus();
     permissionGranted = status.permissionGranted;
@@ -402,7 +377,7 @@
 {#if isFormMode}
   <SnippetFormView {context} {extensionId} />
 {:else}
-  <div class="view-container">
+  <div class="snippets-shell">
     {#if !permissionGranted}
       <div class="permission-banner" role="alert">
         <span class="permission-text">
@@ -422,20 +397,19 @@
     <div class="split-layout">
       <div
         class="list-pane custom-scrollbar"
-        style:width="{leftWidth}px"
         role="listbox"
         aria-label={t('title')}
         bind:this={listEl}
       >
         {#if filteredSnippets.length === 0}
-          <div class="list-empty">{t('no_snippets')}</div>
+          <div class="empty-state">{t('no_snippets')}</div>
         {:else}
           {#each filteredSnippets as snippet, index (snippet.id)}
             {#if index === 0 && snippetViewState.pinnedCount > 0}
-              <div class="list-section">Pinned</div>
+              <div class="group-header">Pinned</div>
             {/if}
             {#if index === snippetViewState.pinnedCount && snippetViewState.pinnedCount > 0}
-              <div class="list-section">{t('ui.all')}</div>
+              <div class="group-header">{t('ui.all')}</div>
             {/if}
             <button
               type="button"
@@ -445,9 +419,10 @@
               role="option"
               aria-selected={selectedIndex === index}
               onclick={() => snippetViewState.selectItem(index)}
+              ondblclick={() => void snippetStore.paste(snippet.expansion)}
             >
               <span class="row-icon">
-                <asyar-icon name="snippets" size={16}></asyar-icon>
+                <asyar-icon name="snippets" size="16"></asyar-icon>
               </span>
               <span class="row-text">
                 <span class="row-title">{snippet.name}</span>
@@ -461,8 +436,8 @@
                     <span class="badge badge-warning">Private</span>
                   {/if}
                   {#if snippet.pinned}
-                    <span class="pin-badge" aria-label="Pinned" data-testid="snippet-pin-icon">
-                      <asyar-icon name="pin" size={13}></asyar-icon>
+                    <span class="pin-badge" title="Pinned" aria-label="Pinned" data-testid="snippet-pin-icon">
+                      <asyar-icon name="icon:pin" size="13"></asyar-icon>
                     </span>
                   {/if}
                 </span>
@@ -472,80 +447,60 @@
         {/if}
       </div>
 
-      <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-      <div
-        class="resize-handle"
-        class:active={isResizing}
-        role="separator"
-        aria-orientation="vertical"
-        onmousedown={startResize}
-      ></div>
-
       <div class="detail-pane">
         {#if selectedSnippet}
-          <div class="snippet-detail-content custom-scrollbar">
-            <div class="detail-header">
-              <div class="detail-title-row">
-                <h2 class="snippet-name">{selectedSnippet.name}</h2>
-                {#if selectedSnippet.isPrivate}
-                  <span class="badge badge-warning">Private</span>
-                {/if}
-              </div>
-            </div>
-            {#if selectedSnippet.keyword}
-              <div class="keyword-row">
-                <span class="badge badge-mono">{selectedSnippet.keyword}</span>
+          <div class="detail-body custom-scrollbar">
+            {#if selectedSnippet.redactedKinds?.length}
+              <div class="redacted-banner">
+                Sensitive secret redacted ({selectedSnippet.redactedKinds.join(', ')}) — expands to the original value
               </div>
             {/if}
-            {#if selectedSnippet.redactedKinds?.length}
-              <div class="secret-notice">
-                <span class="badge badge-warning">Encrypted secret</span>
-                <span class="secret-text">
-                  {selectedSnippet.redactedKinds.join(', ')} — expands to the original value
-                </span>
-              </div>
-            {:else}
-              <pre class="snippet-expansion">{selectedSnippet.expansion}</pre>
+            <div class="detail-header">
+              <h2 class="snippet-name">{selectedSnippet.name}</h2>
+              {#if selectedSnippet.isPrivate}
+                <span class="badge badge-warning">Private</span>
+              {/if}
+            </div>
+            {#if !selectedSnippet.redactedKinds?.length}
+              {#if selectedSnippet.expansion}
+                <pre class="text-preview">{selectedSnippet.expansion}</pre>
+              {:else}
+                <div class="empty-expansion">No expansion content</div>
+              {/if}
             {/if}
           </div>
 
-          <div class="metadata-panel">
-            <div class="metadata-title">Information</div>
-            <div class="metadata-grid">
+          <div class="info-panel">
+            <div class="info-header">
+              <span>Information</span>
+            </div>
+            <div class="info-rows">
               {#if selectedSnippet.keyword}
-                <div class="meta-row">
-                  <span class="meta-label">{t('ui.keyword')}</span>
-                  <span class="meta-value meta-mono">{selectedSnippet.keyword}</span>
+                <div class="info-row">
+                  <span class="info-label">{t('ui.keyword')}</span>
+                  <span class="info-value info-mono">{selectedSnippet.keyword}</span>
                 </div>
               {/if}
               {#if !selectedSnippet.redactedKinds?.length}
-                <div class="meta-row">
-                  <span class="meta-label">{t('ui.length')}</span>
-                  <span class="meta-value">{selectedSnippet.expansion.length} chars</span>
+                <div class="info-row">
+                  <span class="info-label">{t('ui.length')}</span>
+                  <span class="info-value">{selectedSnippet.expansion.length} chars</span>
                 </div>
               {/if}
-              <div class="meta-row">
-                <span class="meta-label">{t('ui.visibility')}</span>
-                <span class="meta-value">
+              <div class="info-row">
+                <span class="info-label">{t('ui.visibility')}</span>
+                <span class="info-value">
                   {selectedSnippet.isPrivate ? t('ui.visibility_private') : t('ui.visibility_synced')}
                 </span>
               </div>
-              <div class="meta-row">
-                <span class="meta-label">{t('ui.created')}</span>
-                <span class="meta-value">{dateFormat.format(selectedSnippet.createdAt)}</span>
+              <div class="info-row">
+                <span class="info-label">{t('ui.created')}</span>
+                <span class="info-value">{dateFormat.format(selectedSnippet.createdAt)}</span>
               </div>
             </div>
           </div>
         {:else}
-          <div class="empty-state">
-            <svg class="empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.5"
-                d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"
-              />
-            </svg>
+          <div class="detail-empty-state">
             <p class="empty-title">
               {filteredSnippets.length === 0 ? t('no_snippets') : t('select_snippet')}
             </p>
@@ -567,12 +522,22 @@
 {/if}
 
 <style>
-  .view-container {
+  :global(html, body) {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  .snippets-shell {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: 100vh;
     width: 100%;
-    min-height: 0;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    overflow: hidden;
   }
 
   .permission-banner {
@@ -580,11 +545,12 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    margin: var(--space-4) var(--space-6) 0;
-    padding: var(--space-3) var(--space-5);
+    margin: var(--space-3) var(--space-4) 0;
+    padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-sm);
-    background: color-mix(in srgb, var(--accent-warning, #f59e0b) 14%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent-warning, #f59e0b) 35%, transparent);
+    background: color-mix(in srgb, var(--accent-warning) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-warning) 35%, transparent);
+    flex-shrink: 0;
   }
 
   .permission-text {
@@ -605,32 +571,34 @@
     background: var(--bg-secondary);
     color: var(--text-primary);
     font-size: var(--font-size-xs);
-    cursor: pointer;
+    cursor: default;
   }
 
   .split-layout {
-    display: flex;
+    display: grid;
+    grid-template-columns: 38% 1fr;
     flex: 1;
     min-height: 0;
     width: 100%;
+    overflow: hidden;
   }
 
   .list-pane {
-    flex-shrink: 0;
+    border-right: 1px solid var(--separator);
     overflow-y: auto;
-    padding: var(--space-3) var(--space-3);
+    overscroll-behavior: contain;
+    padding: var(--space-2) var(--space-3);
     display: flex;
     flex-direction: column;
     gap: 2px;
+    user-select: none;
   }
 
-  .list-section {
-    padding: var(--space-2) var(--space-3) var(--space-1);
+  .group-header {
+    padding: var(--space-3) var(--space-3) var(--space-1);
     font-size: var(--font-size-xs);
-    font-weight: 600;
+    font-weight: var(--font-weight-medium, 500);
     color: var(--text-tertiary);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
   }
 
   .list-row {
@@ -638,14 +606,17 @@
     align-items: center;
     gap: var(--space-3);
     width: 100%;
-    padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-sm);
+    min-height: var(--shell-row-h, 38px);
+    padding: var(--space-2) var(--space-3);
     border: none;
+    border-radius: var(--radius-md);
     background: transparent;
     color: var(--text-primary);
     text-align: left;
-    cursor: pointer;
-    font-family: inherit;
+    cursor: default;
+    font-family: var(--font-ui);
+    font-size: var(--font-size-md);
+    transition: background-color var(--transition-fast);
   }
 
   .list-row:hover {
@@ -653,15 +624,15 @@
   }
 
   .list-row.selected {
-    background: var(--bg-selected, var(--bg-hover));
+    background: var(--bg-selected);
   }
 
   .row-icon {
-    display: flex;
+    flex-shrink: 0;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     color: var(--text-secondary);
-    flex-shrink: 0;
   }
 
   .row-text {
@@ -672,12 +643,11 @@
   }
 
   .row-title {
-    font-size: var(--font-size-sm);
-    font-weight: 500;
-    color: var(--text-primary);
+    width: 100%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    font-weight: var(--font-weight-medium, 500);
   }
 
   .row-subtitle {
@@ -697,61 +667,43 @@
   }
 
   .pin-badge {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     color: var(--accent-primary);
-    opacity: 0.75;
-  }
-
-  .list-empty {
-    padding: var(--space-6);
-    text-align: center;
-    font-size: var(--font-size-sm);
-    color: var(--text-tertiary);
-  }
-
-  .resize-handle {
-    width: 4px;
-    cursor: col-resize;
-    background: transparent;
-    border-left: 1px solid var(--border-color);
     flex-shrink: 0;
   }
 
-  .resize-handle.active,
-  .resize-handle:hover {
-    border-left-color: var(--accent-primary);
+  .empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: var(--font-size-sm);
+    color: var(--text-tertiary);
+    padding: var(--space-4);
+    text-align: center;
   }
 
   .detail-pane {
-    flex: 1;
-    min-width: 0;
     display: flex;
     flex-direction: column;
-    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
   }
 
-  .snippet-detail-content {
+  .detail-body {
     flex: 1;
-    overflow-y: auto;
+    overflow: auto;
+    overscroll-behavior: contain;
     padding: var(--space-6);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
   }
 
   .detail-header {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-4);
-  }
-
-  .detail-title-row {
-    display: flex;
     align-items: center;
-    gap: var(--space-2);
-    min-width: 0;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
   }
 
   .snippet-name {
@@ -764,12 +716,6 @@
     white-space: nowrap;
   }
 
-  .keyword-row {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
   .badge {
     display: inline-flex;
     align-items: center;
@@ -779,88 +725,94 @@
     font-weight: 500;
     background: var(--bg-hover);
     color: var(--text-secondary);
-  }
-
-  .badge-mono {
-    font-family: var(--font-mono);
+    flex-shrink: 0;
   }
 
   .badge-warning {
-    color: var(--accent-warning, #f59e0b);
-    background: color-mix(in srgb, var(--accent-warning, #f59e0b) 15%, transparent);
+    color: var(--accent-warning);
+    background: color-mix(in srgb, var(--accent-warning) 14%, transparent);
   }
 
-  .secret-notice {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    padding: var(--space-5);
-    background: var(--bg-secondary);
+  .redacted-banner {
+    margin-bottom: var(--space-3);
+    padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-sm);
-  }
-
-  .secret-text {
     font-size: var(--font-size-xs);
-    color: var(--text-secondary);
+    background: color-mix(in srgb, var(--accent-warning) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-warning) 35%, transparent);
+    color: var(--accent-warning);
   }
 
-  .snippet-expansion {
+  .text-preview {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
     font-family: var(--font-mono);
     font-size: var(--font-size-md);
     line-height: 1.6;
     color: var(--text-primary);
-    white-space: pre-wrap;
-    word-break: break-word;
-    background: var(--bg-secondary);
-    border-radius: var(--radius-sm);
-    padding: var(--space-5);
-    margin: 0;
   }
 
-  .metadata-panel {
-    border-top: 1px solid var(--border-color);
-    padding: var(--space-4) var(--space-6);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    flex-shrink: 0;
-  }
-
-  .metadata-title {
-    font-size: var(--font-size-xs);
-    font-weight: 600;
+  .empty-expansion {
+    font-size: var(--font-size-sm);
     color: var(--text-tertiary);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-style: italic;
   }
 
-  .metadata-grid {
+  .info-panel {
+    padding: var(--space-3) var(--space-6) var(--space-4);
+    border-top: 1px solid var(--separator);
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-1);
+    flex-shrink: 0;
+    user-select: none;
   }
 
-  .meta-row {
+  .info-header {
+    display: flex;
+    align-items: center;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium, 500);
+    color: var(--text-tertiary);
+    padding-bottom: var(--space-1);
+  }
+
+  .info-rows {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .info-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: var(--font-size-xs);
+    padding: var(--space-1) 0;
+    font-size: var(--font-size-sm);
+    border-bottom: 1px solid var(--separator);
   }
 
-  .meta-label {
-    color: var(--text-tertiary);
+  .info-row:last-child {
+    border-bottom: none;
   }
 
-  .meta-value {
+  .info-label {
+    color: var(--text-secondary);
+  }
+
+  .info-value {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     color: var(--text-primary);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium, 500);
   }
 
-  .meta-mono {
+  .info-mono {
     font-family: var(--font-mono);
   }
 
-  .empty-state {
+  .detail-empty-state {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -869,13 +821,6 @@
     padding: var(--space-8);
     text-align: center;
     gap: var(--space-3);
-  }
-
-  .empty-icon {
-    width: 56px;
-    height: 56px;
-    opacity: 0.3;
-    color: var(--text-secondary);
   }
 
   .empty-title {
@@ -894,13 +839,13 @@
 
   .btn-primary {
     margin-top: var(--space-2);
-    padding: var(--space-3) var(--space-5);
+    padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-sm);
     border: none;
-    background: var(--accent-primary);
-    color: #fff;
+    background: var(--accent-primary-fill);
+    color: var(--text-on-accent);
     font-size: var(--font-size-sm);
     font-weight: 500;
-    cursor: pointer;
+    cursor: default;
   }
 </style>

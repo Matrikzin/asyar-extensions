@@ -1,7 +1,7 @@
 {
   "id": "org.asyar.portals",
   "name": "Portals",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Save URLs, paths, and deeplinks as named, searchable shortcuts",
   "author": "Asyar",
   "category": "productivity",
