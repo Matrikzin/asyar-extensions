@@ -4,9 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  asyar-sdk: file:../Asyar-Project/asyar-sdk
-
 importers:
   .:
     devDependencies:
@@ -27,8 +24,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -55,8 +52,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       jsdom:
         specifier: ^29.1.1
         version: 29.1.1
@@ -80,8 +77,8 @@ importers:
         specifier: ^5.0.0
         version: 5.1.1(svelte@5.60.2)(vite@6.4.6(@types/node@26.6.11))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -108,8 +105,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       rollup-plugin-css-only:
         specifier: ^4.5.2
         version: 4.5.5(rollup@4.70.0)
@@ -143,8 +140,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       rollup-plugin-css-only:
         specifier: ^4.5.2
         version: 4.5.5(rollup@4.70.0)
@@ -172,8 +169,8 @@ importers:
         specifier: ^5.0.0
         version: 5.1.1(svelte@5.60.2)(vite@6.4.6(@types/node@26.6.11))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -200,8 +197,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       emojilib:
         specifier: ^4.0.3
         version: 4.0.3
@@ -241,8 +238,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       rollup-plugin-css-only:
         specifier: ^4.5.2
         version: 4.5.5(rollup@4.70.0)
@@ -276,8 +273,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       rollup-plugin-css-only:
         specifier: ^4.5.2
         version: 4.5.5(rollup@4.70.0)
@@ -311,8 +308,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       rollup-plugin-css-only:
         specifier: ^4.5.2
         version: 4.5.5(rollup@4.70.0)
@@ -340,8 +337,8 @@ importers:
         specifier: ^5.0.0
         version: 5.1.1(svelte@5.60.2)(vite@6.4.6(@types/node@26.6.11))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -368,8 +365,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       rollup-plugin-css-only:
         specifier: ^4.5.2
         version: 4.5.5(rollup@4.70.0)
@@ -397,8 +394,8 @@ importers:
         specifier: ^5.0.0
         version: 5.1.1(svelte@5.60.2)(vite@6.4.6(@types/node@26.6.11))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -419,8 +416,8 @@ importers:
         specifier: ^5.0.0
         version: 5.1.1(svelte@5.60.2)(vite@6.4.6(@types/node@26.6.11))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -434,8 +431,8 @@ importers:
   extensions/screen-ocr:
     devDependencies:
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -456,8 +453,8 @@ importers:
         specifier: ^5.0.0
         version: 5.1.1(svelte@5.60.2)(vite@6.4.6(@types/node@26.6.11))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -484,8 +481,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       rollup-plugin-css-only:
         specifier: ^4.5.2
         version: 4.5.5(rollup@4.70.0)
@@ -513,8 +510,8 @@ importers:
         specifier: ^5.0.0
         version: 5.1.1(svelte@5.60.2)(vite@6.4.6(@types/node@26.6.11))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -541,8 +538,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       rollup-plugin-css-only:
         specifier: ^4.5.2
         version: 4.5.5(rollup@4.70.0)
@@ -576,8 +573,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       rollup-plugin-css-only:
         specifier: ^4.5.2
         version: 4.5.5(rollup@4.70.0)
@@ -597,8 +594,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -619,8 +616,8 @@ importers:
         specifier: ^5.0.0
         version: 5.1.1(svelte@5.60.2)(vite@6.4.6(@types/node@26.6.11))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -641,8 +638,8 @@ importers:
         specifier: ^5.0.0
         version: 5.1.1(svelte@5.60.2)(vite@6.4.6(@types/node@26.6.11))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -669,8 +666,8 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(vitest@2.1.9(@types/node@26.6.11)(jsdom@29.1.1))
       asyar-sdk:
-        specifier: file:../../../Asyar-Project/asyar-sdk
-        version: file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11))
+        specifier: ^4.23.0
+        version: 4.25.0(vite@6.4.6(@types/node@26.6.11))
       rollup-plugin-css-only:
         specifier: ^4.5.2
         version: 4.5.5(rollup@4.70.0)
@@ -1918,8 +1915,11 @@ packages:
       }
     engines: { node: '>=12' }
 
-  asyar-sdk@file:../Asyar-Project/asyar-sdk:
-    resolution: { directory: ../Asyar-Project/asyar-sdk, type: directory }
+  asyar-sdk@4.25.0:
+    resolution:
+      {
+        integrity: sha512-+K2dKGt7TyvtAsxmmx0UNhMC9ISMFk+aMXSZmOF3EsU9OpmG6mIkaiDqZyp9D7A72zhhShsaFdrCQMTlr0SmCQ==,
+      }
     hasBin: true
     peerDependencies:
       vite: ^6.0.0
@@ -4086,7 +4086,7 @@ snapshots:
 
   assertion-error@2.0.1: {}
 
-  asyar-sdk@file:../Asyar-Project/asyar-sdk(vite@6.4.6(@types/node@26.6.11)):
+  asyar-sdk@4.25.0(vite@6.4.6(@types/node@26.6.11)):
     dependencies:
       adm-zip: 0.6.1
       chalk: 5.6.2

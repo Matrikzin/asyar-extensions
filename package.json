@@ -11,10 +11,5 @@
   },
   "devDependencies": {
     "prettier": "^3.5.0"
-  },
-  "pnpm": {
-    "overrides": {
-      "asyar-sdk": "file:../Asyar-Project/asyar-sdk"
-    }
   }
 }
